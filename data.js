@@ -136,6 +136,14 @@ const PROFILE = {
     { id: "github",       label: "GitHub",         href: "https://github.com/lamproskonstantellos" },
     { id: "email",        label: "Email",          href: `mailto:${window.SITE.email}` },
   ],
+  // The Contact section shows the cards above in two labelled groups: the
+  // direct ways to reach me first, then the research profiles. 3 + 6 cards
+  // fill the three-column grid with no gaps. An id missing here still shows,
+  // at the end of the last group.
+  contactGroups: [
+    { label: "Direct",            ids: ["email", "linkedin", "github"] },
+    { label: "Research profiles", ids: ["scholar", "orcid", "scopus", "ieee", "researchgate", "zenodo"] },
+  ],
 };
 
 /* ---- Display caps for homepage previews ---- */

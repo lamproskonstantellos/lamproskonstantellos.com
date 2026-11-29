@@ -52,8 +52,7 @@
   --photo-grad-a: #e9eef7;         /* photo-frame gradient ends */
   --photo-grad-b: #dde4f0;
   --hatch: rgba(31, 58, 138, 0.05);        /* diagonal hairline texture */
-  --marker-hero: rgba(31, 58, 138, 0.14);  /* hero keyword band */
-  --marker-strong: rgba(31, 58, 138, 0.16);/* about/article bold band */
+  --marker-strong: rgba(31, 58, 138, 0.16);/* text selection band */
   --underline-read: rgba(31, 58, 138, 0.4);/* Read-article underline */
   --tint-accent-faint: rgba(31, 58, 138, 0.04);
   --tint-accent: rgba(31, 58, 138, 0.06);
@@ -396,16 +395,11 @@ main {
   color: var(--ink);
   text-wrap: balance;
 }
+/* One emphasis rule on the whole site: weight or colour, never a
+   highlighter band. The three hero phrases take the accent colour only. */
 .hero-text h1 em {
   font-style: normal;
   color: var(--accent);
-  /* Highlighter-style underline: a soft accent band across the bottom of each
-     keyword. Painted as a background so it hugs the baseline and descenders;
-     clone keeps the band on every line fragment when a phrase wraps. */
-  background: linear-gradient(to top, var(--marker-hero) 26%, transparent 26%);
-  border-radius: 2px;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
 }
 .hero-text p {
   font-size: var(--fs-body);
@@ -629,7 +623,8 @@ section.block {
   transform: scale(1.22);
   transform-origin: 50% 32%;
 }
-.about-side-label {
+.about-side-label,
+.contact-group-label {
   font-size: var(--fs-label);
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -663,20 +658,12 @@ section.block {
   font-size: var(--fs-body);
   line-height: var(--lh-body);
 }
-/* Quiet navy emphasis on the credibility phrases (institutions + award),
-   wrapped in **bold** in data.js and parsed by renderInline, plus the same
-   marker-style accent band the hero keywords carry — sized up so it reads
-   clearly at body-text scale.
+/* Bold in running text (wrapped in **bold** in data.js and the articles,
+   parsed by renderInline): semibold in full ink, nothing else.
    (.article-body strong, further down, carries the identical treatment.) */
 .about-paragraph strong {
   color: var(--ink);
   font-weight: 600;
-  background: linear-gradient(to top, var(--marker-strong) 42%, transparent 42%);
-  padding: 0 3px;
-  margin: 0 -2px;
-  border-radius: 3px;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
 }
 
 /* The rail holds down to 720px (tablets keep the desktop layout with the
@@ -1178,17 +1165,11 @@ section.block {
   margin: 0 0 12px;
 }
 .article-body li::marker { color: var(--ink); }
-/* Bold emphasis in article prose: same navy weight + marker-style accent
-   band as .about-paragraph strong (kept in sync by hand). */
+/* Bold emphasis in article prose: the same semibold ink as
+   .about-paragraph strong (kept in sync by hand). */
 .article-body strong {
   color: var(--ink);
   font-weight: 600;
-  background: linear-gradient(to top, var(--marker-strong) 42%, transparent 42%);
-  padding: 0 3px;
-  margin: 0 -2px;
-  border-radius: 3px;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
 }
 
 /* Inline article figure: a photo placed between paragraphs (photos[].after),
@@ -1481,6 +1462,10 @@ section.block {
 }
 
 /* ===== Contact ===== */
+/* Two labelled groups (Direct, Research profiles), each the same 3-column
+   grid of equal cards; the labels share the Focus areas label style. */
+.contact-groups { display: grid; gap: 28px; }
+.contact-group-label { margin-top: 0; font-weight: 400; }
 .contact-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1517,18 +1502,15 @@ section.block {
   flex-shrink: 0;
 }
 .contact-card .ico-badge svg { width: 22px; height: 22px; }
-/* Per-brand badge tints. Classes, not style props: the markup is pre-rendered
-   (ssr.js) and a serialized style attribute is inline CSS the strict
-   style-src blocks. Keep in step with the icon map in app.jsx Contact. */
-.ico-badge-linkedin     { background: rgba(10, 102, 194, 0.10); }
-.ico-badge-scholar      { background: rgba(66, 133, 244, 0.10); }
-.ico-badge-ieee         { background: rgba(0, 98, 155, 0.10); }
-.ico-badge-orcid        { background: rgba(166, 206, 57, 0.15); }
-.ico-badge-zenodo       { background: rgba(31, 71, 152, 0.10); }
-.ico-badge-researchgate { background: rgba(0, 204, 187, 0.12); }
-.ico-badge-scopus       { background: rgba(233, 113, 28, 0.10); }
-.ico-badge-github       { background: rgba(23, 23, 23, 0.08); }
-.ico-badge-email        { background: rgba(10, 31, 68, 0.08); }
+/* Neutral, monochrome marks on one tint, in both themes: the brand shapes
+   stay recognisable while the palette stays the site's own. Every coloured
+   fill takes the ink, the white inner details take the card surface, so the
+   marks invert cleanly in dark mode (light marks, dark details). */
+.contact-card .ico-badge { background: var(--tint-accent); }
+.contact-card .ico-badge svg[fill]:not([fill="none"]),
+.contact-card .ico-badge svg [fill]:not([fill="none"]):not([fill="#fff"]) { fill: var(--ink); }
+.contact-card .ico-badge svg [fill="#fff"] { fill: var(--surface); }
+.contact-card .ico-badge svg [stroke="#fff"] { stroke: var(--surface); }
 .contact-card .label { line-height: 1.2; }
 .contact-card .ext {
   margin-left: auto;
@@ -1606,39 +1588,19 @@ section.block {
 }
 
 /* ===== Not found (404) ===== */
+/* The same template as the other pages: left-aligned, the list-page top
+   spacing, a small uppercase label in the article date style, the title, one
+   line, then the routes onward. */
 .notfound {
-  max-width: 560px;
-  margin: 0 auto;
-  padding: 88px 0 96px;
-  text-align: center;
+  padding: clamp(28px, 4vw, 44px) 0 clamp(56px, 7vw, 80px);
 }
-.notfound-code {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 14px 26px;
-  margin-bottom: 28px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: var(--fs-title);
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  color: var(--accent);
-  background-color: var(--surface);
-  /* Same diagonal hairline texture as the .ph cover placeholder — a quiet
-     nod to the site's pattern language, kept light. */
-  background-image:
-    linear-gradient(135deg, transparent 0 49%, var(--hatch) 49% 51%, transparent 51% 100%);
-  background-size: 14px 14px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
-}
+.notfound .notfound-label { margin-bottom: 14px; }
 .notfound h1 {
   font-size: var(--fs-title);
   line-height: 1.15;
   letter-spacing: -0.02em;
   font-weight: 700;
-  margin: 0 0 10px;
+  margin: 0 0 12px;
   color: var(--ink);
   text-wrap: balance;
 }
@@ -1649,7 +1611,6 @@ section.block {
 }
 .notfound-actions {
   display: flex;
-  justify-content: center;
   flex-wrap: wrap;
   gap: 12px;
 }
@@ -1946,7 +1907,6 @@ section.block {
     --photo-grad-a: #1a2440;
     --photo-grad-b: #16203a;
     --hatch: rgba(147, 169, 234, 0.06);
-    --marker-hero: rgba(147, 169, 234, 0.20);
     --marker-strong: rgba(147, 169, 234, 0.22);
     --underline-read: rgba(147, 169, 234, 0.45);
     --tint-accent-faint: rgba(147, 169, 234, 0.07);
@@ -1968,11 +1928,6 @@ section.block {
   /* The navy LK badge nearly vanishes on the dark ground; the same white
      hairline the footer logo carries keeps its edge. */
   .brand-logo { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16); }
-  /* Brand marks keep their official colors, which presume a light ground —
-     the badges get a light chip so the dark fills (GitHub, the email
-     envelope) stay visible. Overrides the per-brand .ico-badge-<id> tint
-     classes (the !important predates them and is kept as belt-and-braces). */
-  .contact-card .ico-badge { background: #e9edf6 !important; }
 }
 
 /* ===== Print =====

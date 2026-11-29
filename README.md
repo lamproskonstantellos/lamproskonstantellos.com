@@ -202,7 +202,30 @@ date label.
 ### Headings
 
 Section headings (h2) carry a short accent line underneath. Page titles (h1)
-never do, on any page.
+never do, on any page. Every page opens the same way: Back (where there is
+one), an optional small uppercase label (the article date line, "Error 404"),
+the title, one line of intro.
+
+### Emphasis
+
+One rule everywhere: weight or colour, never a highlighter band. Bold in
+About and in articles is semibold in full ink. The three hero phrases take
+the accent colour.
+
+### Navigation
+
+On the homepage the header links scroll to their sections. On every other
+page Publications and News open `/publications` and `/news`, the same
+targets as the footer, so the highlighted link never leads away from the page
+you are on. About and Contact are homepage sections only.
+
+### Contact
+
+The contact cards (`PROFILE.contact` in `data.js`) show in two labelled
+groups set by `PROFILE.contactGroups`: Direct (Email, LinkedIn, GitHub) and
+Research profiles. The icons are monochrome on one neutral tint, in both
+themes. A contact missing from the groups still shows, at the end of the
+last group.
 
 ## Adding content
 
