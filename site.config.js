@@ -32,7 +32,7 @@ const SITE = {
   // file because it is listed in public-files.js ROOT_PLAIN_FILES.
   cvPath: "/lampros-konstantellos-cv.pdf",
   defaultDescription:
-    "Exploring renewable energy, battery storage, grid flexibility, and electricity markets through engineering, modelling, and applied research.",
+    "Exploring renewable energy, battery storage, grid flexibility, and electricity markets through engineering, modeling, and applied research.",
   // The name in Greek, for searches typed in Greek script. It goes into the
   // home meta description and the JSON-LD alternateName; it is not shown on
   // the page.
@@ -41,11 +41,11 @@ const SITE = {
   // searches the name): who, role, affiliation, topics. Keep within ~160
   // characters. Update it together with worksFor when the role changes.
   homeDescription:
-    "Lampros Konstantellos (Λάμπρος Κωνσταντέλλος), Research Associate and doctoral candidate at TUM. Research on energy management, renewables, and storage.",
+    "Lampros Konstantellos (Λάμπρος Κωνσταντέλλος), Research Associate and Doctoral Candidate at TUM. Research on energy management, renewables, and storage.",
   // Home-page Person JSON-LD: a one-sentence description and the topics the
   // person works on (schema.org knowsAbout).
   personDescription:
-    "Research Associate and doctoral candidate at the Technical University of Munich (TUM), working on home energy management systems, renewable energy, grid flexibility, and battery storage.",
+    "Research Associate and Doctoral Candidate at the Technical University of Munich (TUM), working on home energy management systems, renewable energy, grid flexibility, and battery storage.",
   knowsAbout: [
     "Renewable energy",
     "Battery storage",

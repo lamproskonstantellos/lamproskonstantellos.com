@@ -383,6 +383,40 @@ test("every font-size in styles.css comes from the six-step type scale", () => {
   assert.deepEqual(offenders, [], "font sizes outside the type scale");
 });
 
+// ---- Site copy: American English, one form per title -------------------------
+
+// Every text a visitor reads comes from data.js, site.config.js and the
+// articles. The copy is American English (README "Writing"), and a title is
+// written one way everywhere. Comment lines are skipped. Proper names that
+// keep their own spelling are listed in KEEP.
+test("site copy is American English and writes each title one way", () => {
+  const newsDir = path.join(ROOT, "news");
+  const files = ["data.js", "site.config.js"].concat(
+    fs.readdirSync(newsDir)
+      .filter((d) => fs.existsSync(path.join(newsDir, d, "article.js")))
+      .map((d) => path.join("news", d, "article.js"))
+  );
+  const BRITISH = /\b(?:behaviours?|colours?|honoured|honour|favour\w*|neighbours?|centres?|modell(?:ing|ed)|travell(?:ed|ing)|programmes?|kilometres?|millimetres?|licence|analys(?:e|es|ed|ing)|\w+is(?:e|es|ed|ing|ation|ations))\b/i;
+  const NOT_BRITISH = /^(?:\w*(?:rise|wise|cise|vise|mise|prise|guise|poise|raise|noise|cruise|chise|tise|anise|ise)|(?:raised|raising|rises|revised|revising|supervised|supervising|devised|promised|surprised|exercised|exercises|premises|promises|surprises|enterprises|compromises|advertised|televised|praised|franchises|expertise|disguised|paradises|devises|revises|supervises|apprised|despised|promising|rising|arising|surprising|advertising|comprising|comprised|exercising|compromising|enterprising))$/i;
+  const KEEP = ["Exhibition Centre"];
+  const offenders = [];
+  for (const rel of files) {
+    const lines = fs.readFileSync(path.join(ROOT, rel), "utf8").split("\n");
+    lines.forEach((line, i) => {
+      const t = line.trim();
+      if (t.startsWith("//") || t.startsWith("/*") || t.startsWith("*")) return;
+      let text = line;
+      for (const k of KEEP) text = text.split(k).join("");
+      for (const m of text.matchAll(new RegExp(BRITISH.source, "gi"))) {
+        if (!NOT_BRITISH.test(m[0])) offenders.push(`${rel}:${i + 1} ${m[0]}`);
+      }
+      if (/\bdoctoral candidate\b/.test(text)) offenders.push(`${rel}:${i + 1} write "Doctoral Candidate"`);
+      if (/\bThird Best Paper Award\b/.test(text)) offenders.push(`${rel}:${i + 1} write "3rd Best Paper Award"`);
+    });
+  }
+  assert.deepEqual(offenders, [], "British spellings or a second form of a title in the site copy");
+});
+
 // ---- News categories ---------------------------------------------------------
 
 test("every article has a category, from a small set", () => {

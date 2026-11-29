@@ -55,7 +55,7 @@ defineArticle({
     },
   ],
   body: [
-    "On 25 July 2024, the **Artificial Intelligence Hub (AI-Hub)** of the **Department of Electrical and Computer Engineering** at the **University of Patras** met with the Mayor of Western Achaia, **Grigoris Alexopoulos**, to discuss how artificial intelligence and data-driven tools could support municipal services.",
+    "On July 25, 2024, the **Artificial Intelligence Hub (AI-Hub)** of the **Department of Electrical and Computer Engineering** at the **University of Patras** met with the Mayor of Western Achaia, **Grigoris Alexopoulos**, to discuss how artificial intelligence and data-driven tools could support municipal services.",
     "AI-Hub is an academic initiative focused on education, research, and the development of applications, services, and products in the field of **Artificial Intelligence**. Based at the Department of Electrical and Computer Engineering of the University of Patras, it operates as an outward-looking hub connecting academics, researchers, students, and professionals working on AI-related topics.",
     "At the time, **Georgios Sotiropoulos** and I were involved in AI-Hub as **collaborating undergraduate students**. The meeting was a chance to present applied work developed within the university and discuss how it could connect with real operational needs at municipal level.",
     "**Application presented:**",

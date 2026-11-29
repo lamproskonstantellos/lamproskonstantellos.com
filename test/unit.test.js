@@ -193,7 +193,7 @@ test("computePageMeta article", () => {
   assert.equal(m.ogType, "article");
   const graph = m.jsonLd["@graph"];
   const article = graph.find((n) => n["@type"] === "Article");
-  assert.equal(article.headline, "Third Best Paper Award at IEEE PESS 2025");
+  assert.equal(article.headline, "3rd Best Paper Award at IEEE PESS 2025");
   assert.equal(article.inLanguage, "en");
   assert.ok(article.wordCount > 0);
 });
@@ -250,10 +250,10 @@ test("defineArticle rejects non-array body / photos / keywords / topics", () => 
 
 // ---- formatArticleDate (the date readers see) --------------------------------
 
-test("formatArticleDate writes the ISO date in British order", () => {
+test("formatArticleDate writes the ISO date in American order", () => {
   const { formatArticleDate } = require("../article-schema.js");
-  assert.equal(formatArticleDate("2026-11-13"), "13 November 2026");
-  assert.equal(formatArticleDate("2024-07-05"), "5 July 2024");
+  assert.equal(formatArticleDate("2026-11-13"), "November 13, 2026");
+  assert.equal(formatArticleDate("2024-07-05"), "July 5, 2024");
   assert.equal(formatArticleDate("not-a-date"), "");
 });
 

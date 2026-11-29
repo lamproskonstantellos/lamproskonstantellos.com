@@ -32,7 +32,7 @@ change you intended.
 ## Identity the site aims for
 
 Academic, business and modern at once: researcher, engineer and
-energy-industry professional. Clean typography, neutral colours, plenty of
+energy-industry professional. Clean typography, neutral colors, plenty of
 white space, substance, methods and results. Confident, never
 self-promotional or marketing-like. No heavy graphics, no animations. A
 professor at ETH Zürich, a researcher at Fraunhofer and a manager at Siemens
@@ -40,7 +40,7 @@ or McKinsey should all take it seriously.
 
 ## Design rules (settled, do not reopen)
 
-- Inter and the existing colour tokens stay. Every font size is one of the
+- Inter and the existing color tokens stay. Every font size is one of the
   six tokens in `:root` (a test fails otherwise). Reading text is 17px.
 - Running text is left-aligned, no automatic hyphenation.
 - Buttons: 44px primary, 40px secondary (View all, Back, CV, share), 8px
@@ -53,9 +53,9 @@ or McKinsey should all take it seriously.
   year, an article is a row with a thumbnail. Cards only where the whole box
   is one control (Contact). 16px gap between cards.
 - Nothing moves on hover or press. Follow the recipe table in README.md.
-- Emphasis is weight or colour, never a highlighter band.
+- Emphasis is weight or color, never a highlighter band.
 - Meta lines use the one dot separator. Dates come from `date`, written
-  "13 November 2026". There is no `dateLabel` field.
+  "November 13, 2026". There is no `dateLabel` field.
 - Only section headings (h2) carry the accent line, never page titles.
 - Home page stays one page. Hero is text only: headline, two actions, four
   facts in a row. The portrait is the small square in the About sidebar.
@@ -74,7 +74,10 @@ or McKinsey should all take it seriously.
 
 ## Writing
 
-- Site copy is English with British spelling.
+- Site copy is American English ("program", "modeling", "behavior"). Proper
+  names keep their own spelling. Titles are written one way: "Research
+  Associate and Doctoral Candidate", "3rd Best Paper Award". A test in
+  `test/consistency.test.js` guards both (README "Writing").
 - In any text you write (site copy, docs, commit messages, PR text): no em
   dashes, no semicolons, no middle dots. Plain, natural wording, nothing that
   reads as marketing or AI-generated.

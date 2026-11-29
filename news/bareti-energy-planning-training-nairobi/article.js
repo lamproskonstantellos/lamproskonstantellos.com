@@ -79,7 +79,7 @@ defineArticle({
     },
   ],
   body: [
-    "On 10–11 November 2026, I was in **Nairobi**, Kenya, for the **BARETI Kenya Sustainable Energy Planning Training**, a two-day workshop of the Bavarian Renewable Energy Training Initiative (BARETI) for local energy professionals. I arrived hoping to share knowledge and contribute to the training. I left having learned at least as much from the people in the room.",
+    "On November 10–11, 2026, I was in **Nairobi**, Kenya, for the **BARETI Kenya Sustainable Energy Planning Training**, a two-day workshop of the Bavarian Renewable Energy Training Initiative (BARETI) for local energy professionals. I arrived hoping to share knowledge and contribute to the training. I left having learned at least as much from the people in the room.",
     "What stood out to me most is how engaged the participants were. They asked many questions, wanted to discuss real-world challenges, and told us a lot about their own electricity supply.",
     "During the two days, we ran short interactive polls, and up to 33 participants answered each question. The results describe the people in the room and should not be read as nationally representative.",
     "**The workshop in numbers:**",
@@ -93,7 +93,7 @@ defineArticle({
     "The picture is consistent. Even for the people who plan and operate the power system, reliability of supply is a personal, household issue, and the interest in PV, storage, and energy independence follows from it.",
     "**What I took from the training room:**",
     "• **The young women in the room were among its strongest voices.** Many of the participants in their 20s and 30s were women. They asked many questions, contributed actively to the discussions, and were involved in university student associations and women's empowerment initiatives. Their confidence and willingness to learn were among the most inspiring parts of the workshop.",
-    "• **The demand is for practical tools.** 76.7% were interested in practical tools, models, and methods they can apply in their work, and the strongest interest was in hands-on modelling.",
+    "• **The demand is for practical tools.** 76.7% were interested in practical tools, models, and methods they can apply in their work, and the strongest interest was in hands-on modeling.",
     "• **Many ideas for collaboration.** Knowing that we came from a German university, several participants proposed ideas for research, technical, and educational collaboration.",
     "My main takeaway is the potential of Kenya's young energy professionals: their enthusiasm for learning and their determination to make a difference. The two days were as much an exchange as a training, and I hope they are the start of future collaborations.",
   ],

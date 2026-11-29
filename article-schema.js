@@ -324,8 +324,8 @@
     return (Array.isArray(body) ? body.join("\n\n") : "").replace(/\*\*/g, "");
   }
 
-  // The date readers see, in the British order the site copy uses
-  // ("13 November 2026"), built from the ISO `date` so no article carries a
+  // The date readers see, in the American order the site copy uses
+  // ("November 13, 2026"), built from the ISO `date` so no article carries a
   // hand-written label that can drift from it. Month names are spelled out
   // here instead of through toLocaleDateString, whose output depends on the
   // ICU data of the machine that renders it (build, server, browser).
@@ -334,7 +334,7 @@
   function formatArticleDate(iso) {
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ""));
     if (!m) return "";
-    return `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]} ${m[1]}`;
+    return `${MONTHS[Number(m[2]) - 1]} ${Number(m[3])}, ${m[1]}`;
   }
 
   const api = { validateArticle, compareByDateDesc, plainBody, escapeHtml, formatArticleDate };
