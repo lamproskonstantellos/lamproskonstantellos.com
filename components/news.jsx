@@ -3,47 +3,52 @@
    renderInline, SectionHeader, ViewAllLink, DotItems, formatArticleDate,
    ARTICLE_COVER_SIZES,
    ARTICLE_FIGURE_SIZES, ARTICLE_PAIR_SIZES, ARTICLE_PORTRAIT_SIZES,
-   NEWS_CARD_SIZES, newsCategories */
+   NEWS_THUMB_SIZES, newsCategories */
 
 /* ============================================================
    NEWS / ARTICLES
-   - NewsCard:        reusable preview card
+   - NewsRow:         one article as a row (thumbnail + text)
+   - NewsList:        rows without the year rail (home, More news)
+   - NewsYearGroups:  rows beside the year rail (/news)
    - NewsPreview:     homepage section, capped at LIMITS
    - NewsListPage:    /news full list
    - Article:         /news/<slug> full article view
    ============================================================ */
 
-function NewsCard({ article, navigate, from, headingLevel = "h3" }) {
+// One article as a row: the cover as a thumbnail, then one meta line
+// (category, date, place), the title, the excerpt and "Read article". The
+// same row on the homepage, on /news and under an article (More news), so an
+// article looks the same wherever it is listed. The whole row is one link.
+function NewsRow({ article, navigate, from, headingLevel = "h3" }) {
   const Title = headingLevel;
   const route = { page: "article", slug: article.slug };
   return (
     <a
-      className="news-card"
+      className="news-row"
       href={routeToPath(route)}
       onClick={(e) => handleAnchorClick(e, navigate, route, { from })}
     >
       <div className={"cover" + (article.coverAlign === "top" ? " cover-align-top" : "")}>
-        {/* alt="" — the card is ONE link whose accessible name is the visible
-            title below; a title-alt here would announce it twice. */}
+        {/* alt="" — the row is ONE link whose accessible name is the visible
+            title beside it; a title-alt here would announce it twice. */}
         {article.cover
           ? <Picture
               src={asset(article.cover)}
               alt=""
-              width="640"
-              height="400"
+              width="400"
+              height="250"
               natural={article.coverWidth ? { width: article.coverWidth, height: article.coverHeight } : undefined}
-              sizes={NEWS_CARD_SIZES}
+              sizes={NEWS_THUMB_SIZES}
             />
           : /* Cover-less fallback: purely decorative hatch (aria-hidden and
-               empty — the card's accessible name is the title). The old
-               "[ news/<slug>/cover.jpg ]" text put an internal filesystem
-               path in front of visitors. */
+               empty — the row's accessible name is the title). */
             <div className="ph" aria-hidden="true" />}
       </div>
       <div className="body">
-        {article.category && <div className="cat">{article.category}</div>}
         <div className="meta">
-          <DotItems items={[formatArticleDate(article.date), article.location]} />
+          {article.category && <span className="dot-item cat">{article.category}</span>}
+          <span className="dot-item">{formatArticleDate(article.date)}</span>
+          {article.location && <span className="dot-item place">{article.location}</span>}
         </div>
         <Title className="news-title">{article.title}</Title>
         <p>{article.excerpt}</p>
@@ -51,6 +56,39 @@ function NewsCard({ article, navigate, from, headingLevel = "h3" }) {
       </div>
     </a>
   );
+}
+
+// Rows without the year rail: the homepage preview and More news, which only
+// ever show three articles.
+function NewsList({ items, navigate, from }) {
+  return (
+    <div className="news-list">
+      {items.map((n) => (
+        <NewsRow key={n.slug} article={n} navigate={navigate} from={from} />
+      ))}
+    </div>
+  );
+}
+
+// /news: the same year rail as /publications, with the rows beside it.
+function NewsYearGroups({ items, navigate }) {
+  const groups = [];
+  for (const n of items) {
+    const year = n.date.slice(0, 4);
+    const last = groups[groups.length - 1];
+    if (last && last.year === year) last.items.push(n);
+    else groups.push({ year, items: [n] });
+  }
+  return groups.map((g) => (
+    <section className="news-year-group" key={g.year}>
+      <h2 className="news-year">{g.year}</h2>
+      <div className="news-year-items">
+        {g.items.map((n) => (
+          <NewsRow key={n.slug} article={n} navigate={navigate} from="news-list" headingLevel="h3" />
+        ))}
+      </div>
+    </section>
+  ));
 }
 
 function NewsPreview({ navigate }) {
@@ -70,11 +108,7 @@ function NewsPreview({ navigate }) {
           />
         ) : null}
       />
-      <div className="news-grid">
-        {items.map((n) => (
-          <NewsCard key={n.slug} article={n} navigate={navigate} from="home" />
-        ))}
-      </div>
+      <NewsList items={items} navigate={navigate} from="home" />
     </section>
   );
 }
@@ -134,16 +168,8 @@ function NewsListPage({ navigate }) {
       {items.length === 0 ? (
         <p className="list-empty">No articles yet.</p>
       ) : (
-        <div className="news-grid">
-          {shown.map((n) => (
-            <NewsCard
-              key={n.slug}
-              article={n}
-              navigate={navigate}
-              from="news-list"
-              headingLevel="h2"
-            />
-          ))}
+        <div className="news-groups">
+          <NewsYearGroups items={shown} navigate={navigate} />
         </div>
       )}
     </div>
@@ -711,17 +737,13 @@ function Article({ slug, from, navigate }) {
               />
             }
           />
-          <div className="news-grid">
-            {related.map((n) => (
-              <NewsCard key={n.slug} article={n} navigate={navigate} />
-            ))}
-          </div>
+          <NewsList items={related} navigate={navigate} />
         </section>
       )}
     </div>
   );
 }
 
-// Cross-bundle exports only — NewsCard stays module-local (its consumers all
-// live in this file; the window slot had no reader in any other bundle).
+// Cross-bundle exports only — the row components stay module-local (their
+// consumers all live in this file).
 Object.assign(window, { NewsPreview, NewsListPage, Article });

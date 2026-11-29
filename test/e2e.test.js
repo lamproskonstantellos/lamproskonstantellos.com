@@ -120,11 +120,11 @@ test("home hydrates cleanly and navigates to an article and back", { skip }, asy
   await page.goto(base + "/", { waitUntil: "networkidle" });
   assert.match(await page.textContent("h1"), /Electrical & Computer Engineer/);
 
-  // Client-side navigation: card click → article, with the head kept in sync.
-  // The head is rewritten by a React effect that runs after the DOM commit,
-  // so the .article-body selector alone can win the race against it — poll
-  // the head state instead of asserting a single snapshot.
-  await page.click(".news-card");
+  // Client-side navigation: news row click → article, with the head kept in
+  // sync. The head is rewritten by a React effect that runs after the DOM
+  // commit, so the .article-body selector alone can win the race against it —
+  // poll the head state instead of asserting a single snapshot.
+  await page.click(".news-row");
   await page.waitForSelector(".article-body");
   await page.waitForFunction(() =>
     /\/news\/[a-z0-9-]+$/.test(
@@ -167,10 +167,10 @@ test("the site is fully readable with JavaScript disabled (SSR)", { skip }, asyn
 
   await page.goto(base + "/news", { waitUntil: "load" });
   assert.equal((await page.textContent("h1")).trim(), "News");
-  assert.ok((await page.$$(".news-card")).length >= 1, "news cards must render without JS");
+  assert.ok((await page.$$(".news-row")).length >= 1, "news rows must render without JS");
 
   // Links are real hrefs — a JS-off visitor can navigate.
-  await page.click(".news-card");
+  await page.click(".news-row");
   await page.waitForSelector(".article-body");
   assert.ok((await page.textContent(".article-body")).length > 200, "article body readable without JS");
 

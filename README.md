@@ -131,8 +131,8 @@ in articles.
 | `--fs-display` | 56px (scales down to 28px on phones) | The home headline |
 | `--fs-title` | 36px (scales down to 28px) | Page and article titles |
 | `--fs-h2` | 22px | Section headings |
-| `--fs-body` | 17px | Reading text, and card titles in semibold |
-| `--fs-ui` | 14px | Buttons, nav, links, card summaries, captions |
+| `--fs-body` | 17px | Reading text, and entry titles (news rows, publications) in semibold |
+| `--fs-ui` | 14px | Buttons, nav, links, excerpts, captions |
 | `--fs-label` | 12px | Dates, locations, tags, small uppercase labels |
 
 The tokens live in `:root` in [`styles.css`](./styles.css). New styles use a
@@ -161,8 +161,18 @@ Two-column content uses one grid: a left rail for labels and the text column
 beside it, set by `--rail` and `--rail-gap`. 220px + 56px on desktop (a 768px
 text column, about 73 characters per line), 160px + 32px from 720 to
 1023px, one column below 720px. About (portrait and focus areas) and the
-publication year groups (homepage and `/publications`) use it, so their text
-starts on the same vertical line. The article page stays full width.
+publication and news year groups (homepage, `/publications`, `/news`) use it,
+so their text starts on the same vertical line. The article page stays full
+width.
+
+### Lists
+
+A publication is a row beside its year, an article is a row with a 200px
+thumbnail (112px square on phones), on every page that lists them: the
+homepage previews, `/publications`, `/news` and More news under an article.
+Rows are split by hairlines, so a list of any length fills its column and
+nothing is left alone in a grid row. Cards remain only where the whole box is
+one control (Contact).
 
 ### Interaction states
 
@@ -172,7 +182,8 @@ Nothing on the site moves on hover or press. One recipe per kind of element:
 |---------|-------|---------|
 | Outlined control (secondary button, View all, Back, filter, share) | border turns ink | accent tint ground |
 | Filled control (primary button, CV, active filter) | ground one shade darker | ground back to rest |
-| Card that is a link (news, contact) | stronger border and a shadow | smaller shadow |
+| Card that is a link (contact) | stronger border and a shadow | smaller shadow |
+| Row that is a link (news rows) | title turns accent, Read article rule goes solid | no change |
 | Anything that is not a link (publication entries) | no response | no response |
 
 Keyboard focus shows the same as hover. On touch screens cards stay at rest
@@ -181,7 +192,7 @@ animate.
 
 ### Meta lines and dates
 
-Every meta line (publication venue and place, news card date and place, the
+Every meta line (publication venue and place, news row category, date and place, the
 article date line, the sources) separates its items with the same 3px dot,
 `.dot-item` / `.pub-meta-item`. Dates are written in British order,
 "13 November 2026", generated from the article's `date` by
