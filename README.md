@@ -61,6 +61,8 @@ from the repo.
 
 ```
 .
+├── CLAUDE.md              Guidance for coding agents: where conventions live, settled decisions, git rules
+├── .claude/settings.json  Agent settings: commit identity, no attribution lines
 ├── app.jsx                Root React component and SPA shell (source)
 ├── components/            About, Publications, News (incl. Lightbox), Picture, shared UI (source)
 ├── icons.jsx              Inline SVG icon set (source)
