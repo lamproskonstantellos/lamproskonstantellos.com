@@ -68,8 +68,10 @@ or McKinsey should all take it seriously.
 - Declined: Email and LinkedIn as large contact cards, a role line above the
   headline, the name in Greek shown on the page, the name in photo captions.
 - The section stays "News" (not "Insights").
-- Experience is a compact list on the home page: five roles from the CV, one
-  line each, full history on LinkedIn (`PROFILE.experience`). The "Selected
+- Experience is a compact list on the home page: five roles from the CV,
+  built like the publication rows (dates in the rail, organization and place
+  on the meta line, role below), full history on LinkedIn
+  (`PROFILE.experience`). The "Selected
   work" design (projects with method and result) was not used, because on the
   home page it would repeat Publications and News. Do not add descriptions to
   the rows.

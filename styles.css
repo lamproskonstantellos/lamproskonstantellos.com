@@ -676,8 +676,11 @@ section.block {
 }
 
 /* ===== Experience ===== */
-/* A short index of roles on the site grid: dates in the rail, role and
-   organization beside them. Hairlines like every list on the home page. */
+/* A short index of roles, built like the publication rows so every list on
+   the home page reads the same way: the dates in the rail, then the meta line
+   (organization and place, "City, Country", with the site's dot) and the role
+   in the entry-title style. Every row has the same two lines at every width,
+   so no row breaks differently from its neighbors. */
 .exp-list {
   list-style: none;
   margin: 0;
@@ -688,35 +691,48 @@ section.block {
   display: grid;
   grid-template-columns: var(--rail) minmax(0, 1fr);
   gap: 0 var(--rail-gap);
-  align-items: baseline;
-  padding: 16px 0;
+  align-items: start;
+  padding: 20px 0;
 }
 .exp-row + .exp-row { border-top: 1px solid var(--line); }
 .exp-when {
   font-size: var(--fs-ui);
   font-weight: 600;
+  line-height: 1.5;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
 .exp-what {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  column-gap: 12px;
-  row-gap: 2px;
+  flex-direction: column;
+  gap: 6px;
   min-width: 0;
+}
+.exp-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 0;
+  font-size: var(--fs-label);
+  color: var(--muted-2);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 .exp-role {
   font-size: var(--fs-body);
   font-weight: 600;
+  line-height: 1.42;
   color: var(--ink);
 }
-.exp-org {
-  font-size: var(--fs-ui);
-  color: var(--muted);
-}
 @media (max-width: 719px) {
-  .exp-row { grid-template-columns: 1fr; row-gap: 4px; }
+  .exp-row { grid-template-columns: 1fr; row-gap: 8px; }
+}
+/* Phones: the place stays off the row, as on the news rows, so every meta
+   line fits on one line ("Technical University of Munich" with its city did
+   not, and broke differently from its neighbors). */
+@media (max-width: 600px) {
+  .exp-meta .dot-item:nth-child(2) { display: none; }
+  .exp-meta .dot-item:first-child::after { display: none; }
 }
 
 /* ===== Publications ===== */
@@ -953,6 +969,16 @@ section.block {
 }
 .pub-row { padding: 28px 0; }
 .pub-row + .pub-row { border-top: 1px solid var(--line); }
+/* Phones: the place stays off the row, as on the news and experience rows,
+   so the venue line fits on one line and the badge sits right after it. */
+@media (max-width: 600px) {
+  .pub-meta .place { display: none; }
+  .pub-meta .pub-meta-item:first-child::after { display: none; }
+  /* Every entry breaks the same way: the badge on its own line under the
+     venue, the DOI on its own line above the links. */
+  .pub-meta-row { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .pub-links .pub-doi { flex-basis: 100%; }
+}
 @media (max-width: 719px) {
   .pub-year-group,
   .news-year-group { grid-template-columns: 1fr; }

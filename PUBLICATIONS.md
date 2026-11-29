@@ -126,9 +126,10 @@ Two optional fields drive everything: **`type`** and **`kind`**.
 - **Links row** — the DOI first, as a grey `doi:10.xxxx/yyyy` link to doi.org,
   taken from the end of `citation` (the same value the JSON-LD uses), then the
   `links`, then Cite.
-- The meta line separates its tokens with the site's one dot separator and
-  wraps gracefully on small screens; the badge drops to its own line when the
-  row gets narrow.
+- The meta line separates its tokens with the site's one dot separator. On
+  phones the location is left out (as on every list row), and every entry
+  breaks the same way: the badge on its own line under the venue, the DOI on
+  its own line above the links.
 
 ## Publishing checklist
 

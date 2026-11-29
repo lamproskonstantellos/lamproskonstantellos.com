@@ -35,7 +35,7 @@ const PROFILE = {
     facts: [
       { label: "Now", value: "Research Associate and Doctoral Candidate, TUM" },
       { label: "Research", value: "Home energy management systems in sector-coupled buildings" },
-      { label: "Previously", value: "Fraunhofer ISE, renewable energy consulting" },
+      { label: "Previously", value: "LDK Consultants, Fraunhofer ISE" },
       { label: "Recognition", value: "3rd Best Paper Award, IEEE PESS 2025" },
     ],
   },
@@ -137,15 +137,16 @@ const PROFILE = {
     { id: "email",        label: "Email",          href: `mailto:${window.SITE.email}` },
   ],
   // Experience on the home page: a short index of roles, newest first, taken
-  // from the CV. One line each (dates, role, organization), no descriptions:
-  // the full history lives in the CV and on LinkedIn (the section links to
-  // it). Keep it to about five roles.
+  // from the CV. Each row has the dates (the rail), the organization and the
+  // place (the meta line, place as "City, Country" like everywhere on the
+  // site) and the role. No descriptions: the full history lives in the CV and
+  // on LinkedIn (the section links to it). Keep it to about five roles.
   experience: [
-    { when: "Sep 2026 – Present",  role: "Research Associate and Doctoral Candidate", org: "Technical University of Munich" },
-    { when: "May 2025 – Aug 2026", role: "Renewable Energy Consultant",                org: "LDK Consultants, Athens" },
-    { when: "Oct 2024 – Jan 2025", role: "Project Intern, EV Charging Systems Analysis", org: "Fraunhofer ISE, Freiburg" },
-    { when: "Mar 2024 – Feb 2025", role: "Master's Thesis Researcher",                 org: "Technical University of Munich" },
-    { when: "Sep 2022 – Dec 2025", role: "Research Assistant (part-time)",            org: "University of Patras" },
+    { when: "Sep 2026 – Present",  role: "Research Associate and Doctoral Candidate",   org: "Technical University of Munich", place: "Munich, Germany" },
+    { when: "May 2025 – Aug 2026", role: "Renewable Energy Consultant",                 org: "LDK Consultants",                place: "Athens, Greece" },
+    { when: "Oct 2024 – Jan 2025", role: "Project Intern, EV Charging Systems Analysis", org: "Fraunhofer ISE",                 place: "Freiburg, Germany" },
+    { when: "Mar 2024 – Feb 2025", role: "Master's Thesis Researcher",                  org: "Technical University of Munich", place: "Munich, Germany" },
+    { when: "Sep 2022 – Dec 2025", role: "Research Assistant",                          org: "University of Patras",           place: "Patras, Greece" },
   ],
   // The Contact section shows the cards above in two labelled groups: the
   // direct ways to reach me first, then the research profiles. 3 + 6 cards

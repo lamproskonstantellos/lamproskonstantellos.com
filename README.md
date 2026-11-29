@@ -187,11 +187,14 @@ Rows are split by hairlines, so a list of any length fills its column and
 nothing is left alone in a grid row. Cards remain only where the whole box is
 one control (Contact).
 
-Experience (home page, between About and Publications) is the same kind of
-list in its shortest form: one line per role, the dates in the rail, the role
-and the organization beside them, no descriptions. It comes from
-`PROFILE.experience` in `data.js` (about five roles, from the CV, newest
-first). The full history is linked on LinkedIn from the section header.
+Experience (home page, between About and Publications) is built like the
+publication rows: the dates in the rail, the meta line (organization and
+place as "City, Country", with the dot) and the role in the entry-title
+style, no descriptions. It comes from `PROFILE.experience` in `data.js`
+(about five roles, from the CV, newest first, each with `when`, `role`, `org`
+and `place`). On phones every list row (publications, news, experience) leaves the place
+out, so each meta line fits on one line.
+The full history is linked on LinkedIn from the section header.
 
 ### Interaction states
 
