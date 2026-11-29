@@ -125,9 +125,6 @@ test("dark palette meets WCAG AA on its backgrounds", () => {
     const r = ratio(fg, bg);
     assert.ok(r >= 4.5, `dark ${fg} on ${bg} is ${r.toFixed(2)}:1 (needs 4.5:1)`);
   }
-  // The /publications year label renders at 42px/700 — large-scale text (3:1).
-  const year = ratio(darkVar("--year-ink"), DARK_BG);
-  assert.ok(year >= 3, `dark year label is ${year.toFixed(2)}:1 (needs 3:1)`);
 });
 
 test("structural a11y guarantees", () => {

@@ -82,6 +82,16 @@
     return groups;
   }
 
+  // The DOI at the tail of an IEEE-style citation ("… doi: 10.xxxx/yyyy."),
+  // or null. Trailing punctuation is citation punctuation, not part of the
+  // DOI (a comma- or paren-suffixed capture would 404 at doi.org). One
+  // implementation for the visible DOI link and the JSON-LD identifier.
+  function doiFromCitation(citation) {
+    if (typeof citation !== "string") return null;
+    const m = citation.match(/\bdoi:\s*(10\.\S+?)[.,;)\]]*\s*$/i);
+    return m ? m[1] : null;
+  }
+
   // Joiner that follows the i-th of n emphasized hero phrases, so the headline
   // reads as an Oxford-comma list ending in a period:
   //   ["a"]            → "a."
@@ -178,6 +188,7 @@
     pickActiveSection,
     PUB_FILTERS,
     groupPublicationsByYear,
+    doiFromCitation,
     newsCategories,
     headlineJoiner,
     imageSrcset,

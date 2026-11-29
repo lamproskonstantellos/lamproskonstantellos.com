@@ -155,6 +155,15 @@ screen edge at every width. On phones the nav links close up step by step
 (12px gaps below 430px, 8px below 389px, label-size text below 369px) so the
 header never overflows; `test/e2e.test.js` checks 360, 375 and 390px.
 
+### Grid
+
+Two-column content uses one grid: a left rail for labels and the text column
+beside it, set by `--rail` and `--rail-gap`. 220px + 56px on desktop (a 768px
+text column, about 73 characters per line), 160px + 32px from 720 to
+1023px, one column below 720px. About (portrait and focus areas) and the
+publication year groups (homepage and `/publications`) use it, so their text
+starts on the same vertical line. The article page stays full width.
+
 ### Interaction states
 
 Nothing on the site moves on hover or press. One recipe per kind of element:
