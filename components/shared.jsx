@@ -11,6 +11,7 @@
                     contact email)
    - SectionHeader: <h2> + optional right-aligned action
    - ViewAllLink:   "View all" pill CTA
+   - DotItems:      meta tokens split by the one dot separator
    (routeToPath now lives in routes.js, shared with the server.)
    ============================================================ */
 
@@ -86,7 +87,17 @@ function ViewAllLink({ href, onClick, label }) {
   );
 }
 
+// Meta tokens (date, place, venue) as sibling spans. The separator is the
+// 3px dot drawn by .dot-item in styles.css, the same one the publication
+// meta line uses, glued to the token before it so a wrapped line never starts
+// with a dot. Empty tokens are skipped.
+function DotItems({ items }) {
+  return items.filter(Boolean).map((t, i) => (
+    <span className="dot-item" key={i}>{t}</span>
+  ));
+}
+
 Object.assign(window, {
   asset, handleAnchorClick, renderInline, copyTextToClipboard,
-  SectionHeader, ViewAllLink,
+  SectionHeader, ViewAllLink, DotItems,
 });

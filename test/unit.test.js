@@ -213,7 +213,6 @@ function loadDefineArticle() {
 const validArticle = () => ({
   slug: "x",
   date: "2026-01-02",
-  dateLabel: "January 2, 2026",
   title: "T",
   excerpt: "E",
   body: ["one"],
@@ -226,7 +225,7 @@ test("defineArticle accepts a valid article", () => {
 
 test("defineArticle rejects missing required fields", () => {
   const defineArticle = loadDefineArticle();
-  for (const f of ["slug", "date", "dateLabel", "title", "excerpt", "body"]) {
+  for (const f of ["slug", "date", "title", "excerpt", "body"]) {
     const a = validArticle();
     delete a[f];
     assert.throws(() => defineArticle(a), new RegExp(f), `should reject missing ${f}`);
@@ -247,6 +246,15 @@ test("defineArticle rejects non-array body / photos / keywords / topics", () => 
   assert.throws(() => defineArticle(bad((a) => (a.photos = "no"))), /non-array photos/);
   assert.throws(() => defineArticle(bad((a) => (a.keywords = "no"))), /non-array keywords/);
   assert.throws(() => defineArticle(bad((a) => (a.topics = "no"))), /non-array topics/);
+});
+
+// ---- formatArticleDate (the date readers see) --------------------------------
+
+test("formatArticleDate writes the ISO date in British order", () => {
+  const { formatArticleDate } = require("../article-schema.js");
+  assert.equal(formatArticleDate("2026-11-13"), "13 November 2026");
+  assert.equal(formatArticleDate("2024-07-05"), "5 July 2024");
+  assert.equal(formatArticleDate("not-a-date"), "");
 });
 
 // ---- plainBody (shared machine-text flattener) -------------------------------

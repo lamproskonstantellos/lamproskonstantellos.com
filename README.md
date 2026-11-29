@@ -66,7 +66,7 @@ from the repo.
 ├── icons.jsx              Inline SVG icon set (source)
 ├── site.config.js         Single source of truth for site identity (dual Node/browser)
 ├── routes.js              Route table: parseRoute / routeToPath / isValidSpaRoute / pageTitle (dual)
-├── article-schema.js      Article validation + newest-first comparator (dual)
+├── article-schema.js      Article validation, newest-first comparator, reader date format (dual)
 ├── ui-helpers.js          Share links, scroll-spy, publication filters/grouping, hero joiner, responsive image variants (dual)
 ├── data.js                Profile, hero, about, publications, contact, selectors
 ├── PUBLICATIONS.md        Guide: adding publications (journal / conference / theses & reports)
@@ -131,8 +131,8 @@ in articles.
 | `--fs-display` | 56px (scales down to 28px on phones) | The home headline |
 | `--fs-title` | 36px (scales down to 28px) | Page and article titles |
 | `--fs-h2` | 22px | Section headings |
-| `--fs-body` | 17px | Reading text, and card titles in semibold |
-| `--fs-ui` | 14px | Buttons, nav, links, card summaries, captions |
+| `--fs-body` | 17px | Reading text, and entry titles (news rows, publications) in semibold |
+| `--fs-ui` | 14px | Buttons, nav, links, excerpts, captions |
 | `--fs-label` | 12px | Dates, locations, tags, small uppercase labels |
 
 The tokens live in `:root` in [`styles.css`](./styles.css). New styles use a
@@ -145,6 +145,87 @@ the photo lightbox and the print-only link arrow.
 Running text is left-aligned, without automatic hyphenation, in About and in
 articles alike. Justified text on the web leaves uneven word gaps and breaks
 words at line ends.
+
+### Side gutter
+
+One token, `--gutter`, sets the side padding of the header, the page and the
+footer: 28px on desktop, 20px from 820px down, 16px below 340px. The logo,
+the page text and the CV button therefore keep the same distance from the
+screen edge at every width. On phones the nav links close up step by step
+(12px gaps below 430px, 8px below 389px, label-size text below 369px) so the
+header never overflows; `test/e2e.test.js` checks 360, 375 and 390px.
+
+### Grid
+
+Two-column content uses one grid: a left rail for labels and the text column
+beside it, set by `--rail` and `--rail-gap`. 220px + 56px on desktop (a 768px
+text column, about 73 characters per line), 160px + 32px from 720 to
+1023px, one column below 720px. About (portrait and focus areas) and the
+publication and news year groups (homepage, `/publications`, `/news`) use it,
+so their text starts on the same vertical line. The article page stays full
+width.
+
+### Lists
+
+A publication is a row beside its year, an article is a row with a 200px
+thumbnail (112px square on phones), on every page that lists them: the
+homepage previews, `/publications`, `/news` and More news under an article.
+Rows are split by hairlines, so a list of any length fills its column and
+nothing is left alone in a grid row. Cards remain only where the whole box is
+one control (Contact).
+
+### Interaction states
+
+Nothing on the site moves on hover or press. One recipe per kind of element:
+
+| Element | Hover | Pressed |
+|---------|-------|---------|
+| Outlined control (secondary button, View all, Back, filter, share) | border turns ink | accent tint ground |
+| Filled control (primary button, CV, active filter) | ground one shade darker | ground back to rest |
+| Card that is a link (contact) | stronger border and a shadow | smaller shadow |
+| Row that is a link (news rows) | title turns accent, Read article rule goes solid | no change |
+| Anything that is not a link (publication entries) | no response | no response |
+
+Keyboard focus shows the same as hover. On touch screens cards stay at rest
+after a tap. Colour changes may fade (220ms), positions and sizes never
+animate.
+
+### Meta lines and dates
+
+Every meta line (publication venue and place, news row category, date and place, the
+article date line, the sources) separates its items with the same 3px dot,
+`.dot-item` / `.pub-meta-item`. Dates are written in British order,
+"13 November 2026", generated from the article's `date` by
+`formatArticleDate` (`article-schema.js`), so articles carry no hand-written
+date label.
+
+### Headings
+
+Section headings (h2) carry a short accent line underneath. Page titles (h1)
+never do, on any page. Every page opens the same way: Back (where there is
+one), an optional small uppercase label (the article date line, "Error 404"),
+the title, one line of intro.
+
+### Emphasis
+
+One rule everywhere: weight or colour, never a highlighter band. Bold in
+About and in articles is semibold in full ink. The three hero phrases take
+the accent colour.
+
+### Navigation
+
+On the homepage the header links scroll to their sections. On every other
+page Publications and News open `/publications` and `/news`, the same
+targets as the footer, so the highlighted link never leads away from the page
+you are on. About and Contact are homepage sections only.
+
+### Contact
+
+The contact cards (`PROFILE.contact` in `data.js`) show in two labelled
+groups set by `PROFILE.contactGroups`: Direct (Email, LinkedIn, GitHub) and
+Research profiles. The icons are monochrome on one neutral tint, in both
+themes. A contact missing from the groups still shows, at the end of the
+last group.
 
 ## Adding content
 

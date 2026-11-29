@@ -82,6 +82,16 @@
     return groups;
   }
 
+  // The DOI at the tail of an IEEE-style citation ("… doi: 10.xxxx/yyyy."),
+  // or null. Trailing punctuation is citation punctuation, not part of the
+  // DOI (a comma- or paren-suffixed capture would 404 at doi.org). One
+  // implementation for the visible DOI link and the JSON-LD identifier.
+  function doiFromCitation(citation) {
+    if (typeof citation !== "string") return null;
+    const m = citation.match(/\bdoi:\s*(10\.\S+?)[.,;)\]]*\s*$/i);
+    return m ? m[1] : null;
+  }
+
   // Joiner that follows the i-th of n emphasized hero phrases, so the headline
   // reads as an Oxford-comma list ending in a period:
   //   ["a"]            → "a."
@@ -149,13 +159,9 @@
   // a vh-derived width, so a conservative fixed bound stands in for the
   // desktop case.
   const ARTICLE_PORTRAIT_SIZES = "(max-width: 776px) 100vw, 480px";
-  // News cards live in the 1100px-capped container (28px side padding,
-  // 16px gaps): three columns of at most ~338px on desktop, two above
-  // 640px. The former bare "50vw, 33vw" claimed the viewport fraction with
-  // no cap, so a 1920px desktop fetched the 960w cover for a 336px slot on
-  // every card.
-  const NEWS_CARD_SIZES =
-    "(max-width: 640px) calc(100vw - 56px), (max-width: 1024px) calc(50vw - 36px), 338px";
+  // News rows (homepage, /news, More news) show the cover as a fixed
+  // thumbnail beside the text: 200px wide, 112px square on phones.
+  const NEWS_THUMB_SIZES = "(max-width: 600px) 112px, 200px";
 
   // The /news filter pills: one per article category, most articles first
   // (ties keep first-appearance order, i.e. newest article first), each with
@@ -178,6 +184,7 @@
     pickActiveSection,
     PUB_FILTERS,
     groupPublicationsByYear,
+    doiFromCitation,
     newsCategories,
     headlineJoiner,
     imageSrcset,
@@ -189,7 +196,7 @@
     ARTICLE_FIGURE_SIZES,
     ARTICLE_PAIR_SIZES,
     ARTICLE_PORTRAIT_SIZES,
-    NEWS_CARD_SIZES,
+    NEWS_THUMB_SIZES,
   };
 
   if (typeof module !== "undefined" && module.exports) {

@@ -1,23 +1,25 @@
 /* global React, Icon, getRecentPublications, LIMITS,
    routeToPath, handleAnchorClick, PUB_FILTERS, groupPublicationsByYear,
-   SectionHeader, ViewAllLink, renderInline, copyTextToClipboard */
+   doiFromCitation, SectionHeader, ViewAllLink, renderInline, copyTextToClipboard */
 
 /* ============================================================
    PUBLICATIONS
-   - PubMetaRow / PubLinks:  shared entry fragments
-   - PublicationCard:        homepage single-entry card
-   - PublicationsPreview:    homepage section, capped at LIMITS
-   - PublicationRow:         /publications flat list entry
-   - PublicationsListPage:   /publications, filterable and
-                             grouped by year
+   One entry, one look: the homepage preview and /publications
+   render the same year groups (year in the left rail, entries
+   as hairline rows beside it).
+   - PubMetaRow / PubLinks:   shared entry fragments
+   - PublicationRow:          one entry
+   - PublicationYearGroups:   year rail + rows (both pages)
+   - PublicationsPreview:     homepage section, capped at LIMITS
+   - PublicationsListPage:    /publications, filterable
    ============================================================ */
 
-// Meta line (venue · location · year) with the award / type pill inline on the
+// Meta line (venue · location) with the award / type pill inline on the
 // same row. The pill sits OUTSIDE .pub-meta so the uppercase/dot-separator
 // styling of the meta items never leaks into it, and the last meta item keeps
-// its :last-child status (no stray "·" before the pill). The year is omitted on
-// the /publications list, where the year-group label already carries it.
-function PubMetaRow({ pub, showYear = true }) {
+// its :last-child status (no stray dot before the pill). The year is not
+// repeated here: the year rail beside the entry carries it.
+function PubMetaRow({ pub }) {
   return (
     <div className="pub-meta-row">
       <div className="pub-meta">
@@ -26,7 +28,6 @@ function PubMetaRow({ pub, showYear = true }) {
             at narrow widths. */}
         <span className="pub-meta-item">{pub.venue}</span>
         {pub.location && <span className="pub-meta-item">{pub.location}</span>}
-        {showYear && <span className="pub-meta-item">{pub.year}</span>}
       </div>
       {pub.award && <span className="pub-award">{pub.award}</span>}
       {pub.type && <span className="pub-type">{pub.type}</span>}
@@ -95,8 +96,23 @@ function CiteButton({ pub }) {
 function PubLinks({ pub }) {
   const links = pub.links;
   if (!links || links.length === 0) return null;
+  // The DOI first, as a quiet link to doi.org: the persistent address an
+  // academic reader looks for. Taken from the citation, the same source the
+  // JSON-LD identifier uses (ui-helpers doiFromCitation).
+  const doi = doiFromCitation(pub.citation);
   return (
     <div className="pub-links">
+      {doi && (
+        <a
+          className="pub-doi"
+          href={`https://doi.org/${doi}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`DOI ${doi}: “${pub.title}”`}
+        >
+          doi:{doi}
+        </a>
+      )}
       {/* aria-label ties the destination to the work: three bare "Zenodo"
           links pointing at three different records are indistinguishable in
           a screen reader's links list (same rule as the Back links). */}
@@ -117,18 +133,6 @@ function PubLinks({ pub }) {
   );
 }
 
-function PublicationCard({ pub }) {
-  return (
-    <article className="pub-card">
-      <PubMetaRow pub={pub} />
-      <h3 className="pub-title">{pub.title}</h3>
-      <p className="pub-authors">{renderInline(pub.authors)}</p>
-      {pub.description && <p className="pub-description">{pub.description}</p>}
-      <PubLinks pub={pub} />
-    </article>
-  );
-}
-
 function PublicationsPreview({ navigate }) {
   const limit = LIMITS.publicationsPreview;
   const items = getRecentPublications(limit);
@@ -146,23 +150,23 @@ function PublicationsPreview({ navigate }) {
           />
         ) : null}
       />
-      <div className="pub-list">
-        {items.map((p, i) => (
-          <PublicationCard key={i} pub={p} />
-        ))}
+      {/* Same rows as /publications. The section title is the h2 here, so
+          the year is an h3 and the entry title an h4. */}
+      <div className="pub-groups">
+        <PublicationYearGroups groups={groupPublicationsByYear(items)} yearTag="h3" titleTag="h4" />
       </div>
     </section>
   );
 }
 
-// One entry on the /publications list: a plain hairline-separated row (no card
-// box). The year is carried by the group label (an h2), so the meta row omits
-// it and the title is an h3.
-function PublicationRow({ pub }) {
+// One entry: a plain hairline-separated row (no card box). The year is
+// carried by the group label beside it, so the meta row omits it.
+function PublicationRow({ pub, titleTag = "h3" }) {
+  const Title = titleTag;
   return (
     <article className="pub-row">
-      <PubMetaRow pub={pub} showYear={false} />
-      <h3 className="pub-title">{pub.title}</h3>
+      <PubMetaRow pub={pub} />
+      <Title className="pub-title">{pub.title}</Title>
       <p className="pub-authors">{renderInline(pub.authors)}</p>
       {pub.description && <p className="pub-description">{pub.description}</p>}
       <PubLinks pub={pub} />
@@ -214,26 +218,33 @@ function PublicationsListPage({ navigate }) {
       {groups.length === 0 ? (
         <p className="list-empty">No publications yet.</p>
       ) : (
-        groups.map((g) => (
-          <section className="pub-year-group" key={g.year}>
-            <h2 className="pub-year">{g.year}</h2>
-            <div className="pub-year-items">
-              {/* Identity key (titles are unique in data.js), not the list
-                  position: a filter click re-partitions the groups, and a
-                  positional key made React reuse a PublicationRow instance —
-                  its CiteButton's "Copied!" state and 1.8s timer — for a
-                  DIFFERENT publication that landed on the same index. */}
-              {g.items.map((p) => (
-                <PublicationRow key={p.title} pub={p} />
-              ))}
-            </div>
-          </section>
-        ))
+        <PublicationYearGroups groups={groups} yearTag="h2" titleTag="h3" />
       )}
     </div>
   );
 }
 
-// Cross-bundle exports only — PublicationCard stays module-local (its
-// consumers all live in this file; the window slot had no reader elsewhere).
+// Year rail + rows, shared by the homepage preview and /publications so the
+// two can never drift apart. Heading levels follow the page outline.
+function PublicationYearGroups({ groups, yearTag, titleTag }) {
+  const Year = yearTag;
+  return groups.map((g) => (
+    <section className="pub-year-group" key={g.year}>
+      <Year className="pub-year">{g.year}</Year>
+      <div className="pub-year-items">
+        {/* Identity key (titles are unique in data.js), not the list
+            position: a filter click re-partitions the groups, and a
+            positional key made React reuse a PublicationRow instance —
+            its CiteButton's "Copied!" state and 1.8s timer — for a
+            DIFFERENT publication that landed on the same index. */}
+        {g.items.map((p) => (
+          <PublicationRow key={p.title} pub={p} titleTag={titleTag} />
+        ))}
+      </div>
+    </section>
+  ));
+}
+
+// Cross-bundle exports only — the entry components stay module-local (their
+// consumers all live in this file).
 Object.assign(window, { PublicationsPreview, PublicationsListPage });

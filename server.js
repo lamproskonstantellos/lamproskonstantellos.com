@@ -19,7 +19,7 @@ const { buildSitemap, buildRss, buildFeed } = require("./feeds.js");
 const { createSsrRenderer, GLOBAL_SCRIPTS: SSR_GLOBAL_SCRIPTS } = require("./ssr.js");
 // Shared responsive-image vocabulary (same module the browser loads), so the
 // preload's imagesrcset/imagesizes can never drift from what <Picture> renders.
-const { imageSrcset, HERO_IMG_SIZES, ARTICLE_COVER_SIZES, IMAGE_WIDTH_VARIANTS } = require("./ui-helpers.js");
+const { imageSrcset, HERO_IMG_SIZES, ARTICLE_COVER_SIZES, IMAGE_WIDTH_VARIANTS, doiFromCitation } = require("./ui-helpers.js");
 
 const PORT = process.env.PORT || 3000;
 const PUBLIC_DIR = __dirname;
@@ -434,12 +434,9 @@ function parsePublicationAuthors(authorsField) {
 const PUBLICATIONS_ITEMLIST = {
   "@type": "ItemList",
   "itemListElement": PUBLICATIONS.map((p, i) => {
-    // The DOI lives at the tail of the IEEE-style citation string
-    // ("… doi: 10.xxxx/yyyy."); trailing punctuation of any kind is citation
-    // punctuation, not part of the DOI (a comma- or paren-suffixed capture
-    // would 404 at doi.org).
-    const doiMatch =
-      typeof p.citation === "string" && p.citation.match(/\bdoi:\s*(10\.\S+?)[.,;)\]]*\s*$/i);
+    // The DOI lives at the tail of the IEEE-style citation string; the same
+    // helper feeds the visible doi: link on the page (ui-helpers.js).
+    const doi = doiFromCitation(p.citation);
     // The full author list from the visible authors line — asserting sole
     // authorship of co-authored, DOI-registered papers would contradict both
     // the rendered page and the Crossref/Zenodo record.
@@ -463,9 +460,9 @@ const PUBLICATIONS_ITEMLIST = {
         ? authors
         : { "@type": "Person", "name": SITE_CFG.name, "url": HOME_URL },
     };
-    if (doiMatch) {
-      item.identifier = { "@type": "PropertyValue", "propertyID": "DOI", "value": doiMatch[1] };
-      item.sameAs = `https://doi.org/${doiMatch[1]}`;
+    if (doi) {
+      item.identifier = { "@type": "PropertyValue", "propertyID": "DOI", "value": doi };
+      item.sameAs = `https://doi.org/${doi}`;
     } else if (Array.isArray(p.links) && p.links[0] && p.links[0].href) {
       item.sameAs = p.links[0].href;
     }

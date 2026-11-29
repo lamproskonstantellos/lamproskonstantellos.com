@@ -4,9 +4,11 @@ Every publication on the site — peer-reviewed papers, theses, and reports —
 lives in **exactly one place**: the `publications` array in [`data.js`](./data.js).
 Add one object there and it appears everywhere automatically:
 
-- the **homepage preview** (the 3 most recent, as equal-height white cards),
-- the **`/publications` page** (all entries, newest first, grouped under large
-  year labels),
+- the **homepage preview** (the 3 most recent),
+- the **`/publications` page** (all entries, newest first),
+
+both in the same layout: the year in the left rail, the entries as rows
+beside it,
 - the **filter pills** on `/publications` (`All (…) / Journal articles (…) /
   Conference papers (…) / Theses & reports (…)` — the counts update by
   themselves).
@@ -63,7 +65,7 @@ Two optional fields drive everything: **`type`** and **`kind`**.
   location: "Patras, Greece",        // optional — second token of the meta line
                                      // (omit for journals — they have no venue city)
   year: "2025",                      // REQUIRED — a STRING; drives sorting and
-                                     // the big year label on /publications.
+                                     // the year in the rail beside the entry.
                                      // Journal article already assigned to a
                                      // volume → the ISSUE year (as cited)
   publishedOnline: "2024-11-20",     // optional — online-first day (YYYY-MM-DD)
@@ -73,7 +75,7 @@ Two optional fields drive everything: **`type`** and **`kind`**.
 
   // REQUIRED — wrap YOUR name in ** so it renders bold; end with the year
   // in parentheses, matching the existing citation style:
-  authors: "**Konstantellos, L.**, Coauthor, A., & Coauthor, B. (2025)",
+  authors: "**Konstantellos, L.**, Coauthor, A., & Coauthor, B.",
 
   award: "3rd Best Paper Award",     // optional — gold badge (peer-reviewed only)
   description: "Optional one-line summary shown under the authors.",
@@ -98,9 +100,9 @@ Two optional fields drive everything: **`type`** and **`kind`**.
 | Field | Required | Type | Used for |
 |-------|----------|------|----------|
 | `venue` | ✅ | string | First token of the uppercase meta line (conference, journal, or institution) |
-| `year` | ✅ | string (`"2025"`) | Newest-first sorting and the `/publications` year-group label; homepage cards also show it on the meta line |
+| `year` | ✅ | string (`"2025"`) | Newest-first sorting and the year in the rail beside the entry (homepage and `/publications`) |
 | `title` | ✅ | string | The entry heading |
-| `authors` | ✅ | string | Author line; `**…**` renders bold (use it on your own name); keep the `(YYYY)` suffix |
+| `authors` | ✅ | string | Author line; `**…**` renders bold (use it on your own name). No `(YYYY)` at the end: the year is already shown beside the entry (the year column, or the meta line) |
 | `links` | ✅ | `{ label, href }[]` | Quiet text links with the ↗ mark; each opens in a new tab |
 | `location` | optional | string | Second token of the meta line (`City, Country`); omit for journals |
 | `publishedOnline` | optional | string (`"2026-08-07"`) | Online-first day of an article filed under a later issue `year`; becomes the JSON-LD `datePublished` (otherwise the year). Must be a real `YYYY-MM-DD` day, no later than `year`. Mention it in `description` too — it is not rendered on its own |
@@ -112,18 +114,21 @@ Two optional fields drive everything: **`type`** and **`kind`**.
 
 ## Where and how entries render
 
-- **Homepage** — the 3 most recent entries as stacked, full-width white cards.
-  All three cards share **one height** (the tallest sets it) and the links pin
-  to the bottom edge, so the set reads as a uniform block; a new, longer entry
-  simply raises the shared height. The cap lives in `LIMITS.publicationsPreview`
-  (`data.js`, default `3`); a "View all" link appears automatically when there
-  are more entries than the cap.
-- **`/publications`** — every entry as a hairline-separated row, grouped under
-  a large muted year label. The year is *not* repeated on the row's meta line
-  (the group label carries it); it still appears in the `(YYYY)` of the author
-  line. Filter pills sit above the list.
-- The meta line separates its tokens with `·` dots and wraps gracefully on
-  small screens; the badge drops to its own line when the row gets narrow.
+- **Both places use one component** (`PublicationYearGroups` in
+  `components/publications.jsx`): the year in the left rail (the site grid,
+  README "Grid"), set like a section heading, and each entry as a
+  hairline-separated row beside it. The year appears only there, not on the
+  meta line and not in the author line.
+- **Homepage** — the 3 most recent entries. The cap lives in
+  `LIMITS.publicationsPreview` (`data.js`, default `3`); a "View all" link
+  appears automatically when there are more entries than the cap.
+- **`/publications`** — every entry, with the filter pills above the list.
+- **Links row** — the DOI first, as a grey `doi:10.xxxx/yyyy` link to doi.org,
+  taken from the end of `citation` (the same value the JSON-LD uses), then the
+  `links`, then Cite.
+- The meta line separates its tokens with the site's one dot separator and
+  wraps gracefully on small screens; the badge drops to its own line when the
+  row gets narrow.
 
 ## Publishing checklist
 

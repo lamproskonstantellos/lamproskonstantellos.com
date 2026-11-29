@@ -6,7 +6,6 @@ defineArticle({
   slug: "bareti-energy-planning-training-nairobi",
   date: "2026-11-11",
   dateUpdated: "2026-11-27",
-  dateLabel: "November 11, 2026",
   location: "Nairobi, Kenya",
   title: "Reflections from the BARETI Energy Planning Training in Nairobi, Kenya",
   // Shorter wording for the <title> tag (search results, browser tab); with

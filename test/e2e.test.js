@@ -120,11 +120,11 @@ test("home hydrates cleanly and navigates to an article and back", { skip }, asy
   await page.goto(base + "/", { waitUntil: "networkidle" });
   assert.match(await page.textContent("h1"), /Electrical & Computer Engineer/);
 
-  // Client-side navigation: card click → article, with the head kept in sync.
-  // The head is rewritten by a React effect that runs after the DOM commit,
-  // so the .article-body selector alone can win the race against it — poll
-  // the head state instead of asserting a single snapshot.
-  await page.click(".news-card");
+  // Client-side navigation: news row click → article, with the head kept in
+  // sync. The head is rewritten by a React effect that runs after the DOM
+  // commit, so the .article-body selector alone can win the race against it —
+  // poll the head state instead of asserting a single snapshot.
+  await page.click(".news-row");
   await page.waitForSelector(".article-body");
   await page.waitForFunction(() =>
     /\/news\/[a-z0-9-]+$/.test(
@@ -167,12 +167,40 @@ test("the site is fully readable with JavaScript disabled (SSR)", { skip }, asyn
 
   await page.goto(base + "/news", { waitUntil: "load" });
   assert.equal((await page.textContent("h1")).trim(), "News");
-  assert.ok((await page.$$(".news-card")).length >= 1, "news cards must render without JS");
+  assert.ok((await page.$$(".news-row")).length >= 1, "news rows must render without JS");
 
   // Links are real hrefs — a JS-off visitor can navigate.
-  await page.click(".news-card");
+  await page.click(".news-row");
   await page.waitForSelector(".article-body");
   assert.ok((await page.textContent(".article-body")).length > 200, "article body readable without JS");
 
   await ctx.close();
+});
+
+// Phones: the header (LK badge, four links, CV button) must fit inside the
+// page gutter. Between 361 and ~405px it used to overflow: at 375px the page
+// scrolled sideways by 16px, at 390px the CV button touched the right edge
+// while the badge sat 16px from the left. The badge, the CV button and the
+// page text must keep the same distance from the edges.
+test("phone header keeps equal gutters and no sideways scroll", { skip }, async (t) => {
+  if (launchFailed(t)) return;
+  for (const width of [360, 375, 390]) {
+    const ctx = await browser.newContext({ viewport: { width, height: 800 }, hasTouch: true, isMobile: true });
+    const page = await ctx.newPage();
+    await page.goto(base + "/", { waitUntil: "load" });
+    const m = await page.evaluate(() => {
+      const vw = document.documentElement.clientWidth;
+      const r = (s) => document.querySelector(s).getBoundingClientRect();
+      return {
+        overflow: document.documentElement.scrollWidth - vw,
+        left: Math.round(r(".brand").left),
+        right: Math.round(vw - r(".nav-cv").right),
+        text: Math.round(r(".hero-text").left),
+      };
+    });
+    assert.equal(m.overflow, 0, `no horizontal scroll at ${width}px`);
+    assert.equal(m.right, m.left, `CV gap equals logo gap at ${width}px`);
+    assert.equal(m.text, m.left, `text gutter equals header gutter at ${width}px`);
+    await ctx.close();
+  }
 });

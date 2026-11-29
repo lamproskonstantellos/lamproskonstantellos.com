@@ -16,7 +16,8 @@
   // defineArticle (browser, fails loudly in the console) and loadArticleMeta
   // (server, logs and skips the article so bad data never reaches a feed).
   function validateArticle(article) {
-    const required = ["slug", "date", "dateLabel", "title", "excerpt", "body"];
+    // No dateLabel: the shown date is formatted from `date` (formatArticleDate).
+    const required = ["slug", "date", "title", "excerpt", "body"];
     for (const field of required) {
       if (article[field] === undefined || article[field] === null || article[field] === "") {
         throw new Error(
@@ -81,7 +82,7 @@
     // pasted-from-PDF stray byte in any of them breaks the same consumers,
     // so the guard covers every text field a feed or the head interpolates.
     const CONTROL_CHARS = /[\x00-\x08\x0B\x0C\x0E-\x1F]/;
-    for (const field of ["title", "seoTitle", "excerpt", "seoDescription", "dateLabel", "articleSection", "category", "location"]) {
+    for (const field of ["title", "seoTitle", "excerpt", "seoDescription", "articleSection", "category", "location"]) {
       if (typeof article[field] === "string" && CONTROL_CHARS.test(article[field])) {
         throw new Error(
           `[article] "${article.slug}" has a control character in ${field}`
@@ -323,16 +324,29 @@
     return (Array.isArray(body) ? body.join("\n\n") : "").replace(/\*\*/g, "");
   }
 
-  const api = { validateArticle, compareByDateDesc, plainBody, escapeHtml };
+  // The date readers see, in the British order the site copy uses
+  // ("13 November 2026"), built from the ISO `date` so no article carries a
+  // hand-written label that can drift from it. Month names are spelled out
+  // here instead of through toLocaleDateString, whose output depends on the
+  // ICU data of the machine that renders it (build, server, browser).
+  const MONTHS = ["January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December"];
+  function formatArticleDate(iso) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ""));
+    if (!m) return "";
+    return `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]} ${m[1]}`;
+  }
+
+  const api = { validateArticle, compareByDateDesc, plainBody, escapeHtml, formatArticleDate };
 
   if (typeof module !== "undefined" && module.exports) {
     module.exports = api;
   }
   if (typeof window !== "undefined") {
     // Only the names the browser actually consumes: data.js uses
-    // validateArticle (defineArticle) and compareByDateDesc (sortedNews).
-    // plainBody and escapeHtml are Node-side concerns (JSON-LD/feeds/meta) —
-    // no component references them, so they are not put on window.
-    Object.assign(window, { validateArticle, compareByDateDesc });
+    // validateArticle (defineArticle) and compareByDateDesc (sortedNews), the
+    // news components use formatArticleDate. plainBody and escapeHtml are
+    // Node-side concerns (JSON-LD/feeds/meta), so they are not put on window.
+    Object.assign(window, { validateArticle, compareByDateDesc, formatArticleDate });
   }
 })();

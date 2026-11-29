@@ -1,13 +1,13 @@
 # News Articles
 
-Each article is a self-contained package inside its own folder under `news/<slug>/`: the text, the cover image, and any in-article photos all live together. Articles are sorted automatically by `date` (newest first), both on the homepage News preview (capped at 3) and on the full `/news` list page.
+Each article is a self-contained package inside its own folder under `news/<slug>/`: the text, the cover image, and any in-article photos all live together. Articles are sorted automatically by `date` (newest first), both on the homepage News preview (capped at 3) and on the full `/news` list page. Every list shows an article the same way: a row with the cover as a thumbnail, one meta line (category, date, place), the title and the excerpt. On `/news` the rows sit beside the year rail, like the publications.
 
 The static build (`build-static.js`) discovers `news/` at build time and injects a `<script>` tag for each `news/<slug>/article.js` it finds, and the local preview server (`server.js`) does the same once at startup — restart `npm start` after adding a folder. Adding an article requires no edits to `data.js` or `index.html`.
 
 ## Add a new article
 
 1. Create a new folder: `news/<slug>/`.
-2. Drop the cover image as `news/<slug>/cover.jpg` (16:10 ratio works best for the card thumbnail). Optionally drop in-article photos as `photo-01.jpg`, `photo-02.jpg`, … You commit only the source `.jpg`/`.png`; `npm run build` (which runs `optimize-images`) generates the `.webp`/`.avif` siblings the site serves, and Cloudflare does this automatically on deploy.
+2. Drop the cover image as `news/<slug>/cover.jpg` (16:10 ratio works best: it is cropped to a 16:10 thumbnail in the news rows, and to a square on phones). Optionally drop in-article photos as `photo-01.jpg`, `photo-02.jpg`, … You commit only the source `.jpg`/`.png`; `npm run build` (which runs `optimize-images`) generates the `.webp`/`.avif` siblings the site serves, and Cloudflare does this automatically on deploy.
 3. Create `news/<slug>/article.js` using the template below:
 
 ```js
@@ -21,14 +21,13 @@ defineArticle({
   // dateUpdated: "2026-06-01",              // optional: set (≥ date) when you materially edit a
   //                                         // PUBLISHED article — feeds dateModified, the sitemap
   //                                         // <lastmod> and the JSON Feed so engines re-crawl it
-  dateLabel: "May 12, 2026",                 // human-readable, shown on the card
   location: "Athens",                        // optional, shown after the date
   title: "Title of the article",
   // seoTitle: "Shorter title",              // optional: wording for the <title> tag only (search
   //                                         // results, browser tab) — see the SEO checklist
-  excerpt: "One- or two-sentence preview shown on the card.",
-  category: "Conferences",                   // the kind of piece: card label + /news filter
-  cover: "news/my-article-slug/cover.jpg",   // optional: card + article cover
+  excerpt: "One- or two-sentence preview shown in the news row.",
+  category: "Conferences",                   // the kind of piece: row label + /news filter
+  cover: "news/my-article-slug/cover.jpg",   // optional: row thumbnail + article cover
   coverAlign: "top",                         // optional: crop the cover + thumbnail from the top instead of centre
   photos: [                                  // optional: article photos — see "Photos" below
     // Inline, right after body paragraph index 1, with a caption; width/height
@@ -68,19 +67,18 @@ defineArticle({
 | Field | Required | Type | Used for |
 |-------|----------|------|----------|
 | `slug` | ✅ | string | URL `/news/<slug>`; must equal the folder name (lowercase letters, digits and hyphens only) |
-| `date` | ✅ | `YYYY-MM-DD` | Sorting (newest first), sitemap/RSS/feed dates |
+| `date` | ✅ | `YYYY-MM-DD` | Sorting (newest first), sitemap/RSS/feed dates, and the date readers see, written out in British order ("12 May 2026") in the news row and on the article |
 | `dateUpdated` | optional | `YYYY-MM-DD` | Post-publication edit date (must be ≥ `date`): JSON-LD `dateModified`, `article:modified_time`, sitemap `<lastmod>`, JSON Feed `date_modified` |
-| `dateLabel` | ✅ | string | Human-readable date on the card/article |
 | `title` | ✅ | string | Heading, `<title>`, JSON-LD headline |
 | `seoTitle` | optional | string | Shorter wording for the `<title>` tag only (search results, browser tab). The page heading, `og:title` and JSON-LD keep `title`. Needed whenever `title` + ` - Lampros Konstantellos` runs past 60 characters — `npm test` fails until it fits |
-| `excerpt` | ✅ | string | Card preview, RSS/feed summary, and the meta description when `seoDescription` is absent |
+| `excerpt` | ✅ | string | News row preview (desktop and tablet), RSS/feed summary, and the meta description when `seoDescription` is absent |
 | `body` | ✅ | string[] | Article paragraphs (`**bold**` supported); also JSON-LD `articleBody` |
-| `category` | ✅ | string | The kind of piece, shown above the date on the card and used by the `/news` filter pills. Use one of the existing ones: `Conferences`, `Projects`, `Training`, `Perspectives`. A new value adds a new pill, so keep the set small (`npm test` fails past six) |
+| `category` | ✅ | string | The kind of piece, shown first on the meta line of the news row (before the date) and used by the `/news` filter pills. Use one of the existing ones: `Conferences`, `Projects`, `Training`, `Perspectives`. A new value adds a new pill, so keep the set small (`npm test` fails past six) |
 | `seoDescription` | optional | string | Shorter (≤~160 char) meta/OG/Twitter/JSON-LD description; falls back to `excerpt` when omitted |
 | `location` | optional | string | Shown after the date |
-| `cover` | optional | path | Card thumbnail + article cover (`og:image` for the article) |
+| `cover` | optional | path | News row thumbnail + article cover (`og:image` for the article) |
 | `coverWidth` / `coverHeight` | optional | number | The cover **source file's** natural pixels (set both) — lets the responsive `srcset` advertise the real width of the full-size variant instead of the 2200px cap, so browsers stop over-fetching. Read them off the file (e.g. `npx sharp-cli metadata` or any image viewer) |
-| `coverAlign` | optional | `"top"` | Crop the cover + card thumbnail from the top instead of the centre |
+| `coverAlign` | optional | `"top"` | Crop the cover + row thumbnail from the top instead of the centre |
 | `photos` | optional | (string \| `{ src, align?, after?, caption?, width?, height? }`)[] | Article photos — see [Photos](#photos) below |
 | `video` | optional | path | Self-hosted `<video>` embed (e.g. `news/<slug>/video.mp4`) |
 | `videoWebm` | optional | path | VP9/AV1 WebM fallback `<source>` for browsers without the H.264 decoder |
@@ -114,7 +112,7 @@ Everything page-level (title, canonical, Open Graph/Twitter tags, `Article`
 JSON-LD, `sitemap.xml`, `rss.xml`, `feed.json`) is generated automatically at
 build time — you only supply good inputs:
 
-1. **`excerpt`** — one or two sentences; it is the card preview, the feed
+1. **`excerpt`** — one or two sentences; it is the news row preview, the feed
    summary, and the meta description fallback.
 2. **`seoDescription`** — add it when the excerpt runs past ~160 characters, so
    Google shows a clean snippet instead of truncating.
@@ -157,7 +155,7 @@ and `photos`/`sources`/`keywords`/`topics` are arrays; that every asset path
 (`cover`, `video`, `videoWebm`, `poster`, `captions`, `photos[].src`) points
 inside the article's own `news/<slug>/` folder; that each `sources` entry is
 `{ href, label }` with an `http(s)` URL; that
-`title`/`excerpt`/`seoDescription`/`dateLabel` contain no control characters
+`title`/`excerpt`/`seoDescription` contain no control characters
 (they would break the XML feeds); that `videoWidth`/`videoHeight` (and a
 photo's `width`/`height`) are positive numbers set together; and that
 `videoAfter` and each photo's `after` are integers that point at an existing
@@ -181,7 +179,7 @@ still works if you ever need it.
    **skipped with a message**, not shipped broken (`npm start` prints the same
    error on boot).
 3. **Preview:** `npm start` → open `http://localhost:3000/news/<slug>` and the
-   homepage. Check the card, the cover crop, inline photos/captions, the
+   homepage. Check the news row, the cover crop, inline photos/captions, the
    gallery, the video (if any), and the share row.
 4. **Ship:** commit the folder (only source `.jpg`/`.png`/`.mp4` — generated
    variants are gitignored) and push. Cloudflare Pages builds and deploys
@@ -192,8 +190,9 @@ still works if you ever need it.
 
 - **`slug` ≠ folder name** — the two must match exactly, or the article is
   rejected at build time (the URLs would otherwise point nowhere).
-- **Date format** — `date` must be `YYYY-MM-DD`; `dateLabel` is free-form and
-  shown to readers. Articles sort by `date`, so a typo reorders the list.
+- **Date format** — `date` must be `YYYY-MM-DD`. It is the only date field:
+  the site writes it out for readers ("12 May 2026"), so there is no separate
+  label to keep in step. Articles sort by `date`, so a typo reorders the list.
 - **Paths without the folder prefix** — every `cover`/`photos`/`video` path
   starts with `news/<slug>/…`, not just the filename.
 - **Uppercase asset filenames** — asset paths allow lowercase letters, digits,
@@ -216,7 +215,7 @@ news/
 ├── README.md
 └── ai-hub-mayor-western-achaia/
     ├── article.js            ← article text, metadata, sources
-    ├── cover.jpg             ← card / article cover
+    ├── cover.jpg             ← row thumbnail / article cover
     ├── photo-01.jpg          ← optional in-article gallery
     ├── photo-02.jpg
     └── photo-03.jpg

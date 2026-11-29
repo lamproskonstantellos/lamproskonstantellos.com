@@ -127,7 +127,15 @@ function Header({ route, navigate, activeSection }) {
         </a>
         <nav className="nav">
           {items.map((it) => {
-            const target = { page: "home", section: it.id };
+            // On the homepage every link scrolls to its section. Elsewhere
+            // Publications and News open their own pages, the same targets
+            // the footer uses, so the highlighted link never points away
+            // from the page you are on. About and Contact only exist as
+            // homepage sections.
+            const target =
+              route.page !== "home" && it.id === "publications" ? { page: "publications-list" }
+              : route.page !== "home" && it.id === "news" ? { page: "news-list" }
+              : { page: "home", section: it.id };
             return (
               <a
                 key={it.id}
@@ -287,9 +295,10 @@ function EmailContactCard({ contact, BrandIcon }) {
 }
 
 function Contact() {
-  // Per-brand badge tints live in styles.css as .ico-badge-<id> classes, NOT
-  // style props: the markup is pre-rendered now, a serialized style attribute
-  // is inline CSS, and the CSP deliberately allows none.
+  // The badges are neutral and monochrome (styles.css); .ico-badge-<id>
+  // stays on each badge as a styling hook. Never style props: the markup is
+  // pre-rendered, a serialized style attribute is inline CSS, and the CSP
+  // deliberately allows none.
   const map = {
     linkedin:     Icon.brandLinkedin,
     scholar:      Icon.brandScholar,
@@ -301,34 +310,52 @@ function Contact() {
     github:       Icon.brandGithub,
     email:        Icon.brandEmail,
   };
+  const card = (c) => {
+    // A data.js contact id with no icon here must degrade to "not
+    // shown", not crash the whole homepage render on a destructure.
+    const I = map[c.id];
+    if (!I) return null;
+    if (c.id === "email") {
+      return <EmailContactCard key={c.id} contact={c} BrandIcon={I} />;
+    }
+    return (
+      <a
+        className="contact-card"
+        key={c.id}
+        href={c.href}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span className={`ico-badge ico-badge-${c.id}`}>
+          <I />
+        </span>
+        <span className="label">{c.label}</span>
+        <Icon.external className="ext" />
+      </a>
+    );
+  };
+  // Two labelled groups (data.js contactGroups): the direct ways to reach me,
+  // then the research profiles. A contact listed in no group joins the last
+  // one, so a new entry in PROFILE.contact never silently disappears.
+  const groups = (PROFILE.contactGroups || []).map((g) => ({
+    label: g.label,
+    items: g.ids.map((id) => PROFILE.contact.find((c) => c.id === id)).filter(Boolean),
+  }));
+  const grouped = new Set(groups.flatMap((g) => g.items.map((c) => c.id)));
+  const rest = PROFILE.contact.filter((c) => !grouped.has(c.id));
+  if (groups.length === 0) groups.push({ label: null, items: rest });
+  else groups[groups.length - 1].items.push(...rest);
+
   return (
     <section className="block" id="contact">
       <SectionHeader title="Contact" />
-      <div className="contact-grid">
-        {PROFILE.contact.map((c) => {
-          // A data.js contact id with no icon here must degrade to "not
-          // shown", not crash the whole homepage render on a destructure.
-          const I = map[c.id];
-          if (!I) return null;
-          if (c.id === "email") {
-            return <EmailContactCard key={c.id} contact={c} BrandIcon={I} />;
-          }
-          return (
-            <a
-              className="contact-card"
-              key={c.id}
-              href={c.href}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span className={`ico-badge ico-badge-${c.id}`}>
-                <I />
-              </span>
-              <span className="label">{c.label}</span>
-              <Icon.external className="ext" />
-            </a>
-          );
-        })}
+      <div className="contact-groups">
+        {groups.map((g) => (
+          <div className="contact-group" key={g.label || "all"}>
+            {g.label && <h3 className="contact-group-label">{g.label}</h3>}
+            <div className="contact-grid">{g.items.map(card)}</div>
+          </div>
+        ))}
       </div>
     </section>
   );
@@ -444,7 +471,9 @@ function NotFound({ navigate }) {
   // onward beat a dead end.
   return (
     <div className="page notfound">
-      <div className="notfound-code" aria-hidden="true">404</div>
+      {/* The same opening as every other page: a small uppercase label (the
+          article date style), the title, one line, then the routes onward. */}
+      <div className="article-meta notfound-label">Error 404</div>
       <h1>Page not found</h1>
       <p className="notfound-sub">This page may have moved, or never existed.</p>
       <div className="notfound-actions">

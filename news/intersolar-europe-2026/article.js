@@ -5,7 +5,6 @@
 defineArticle({
   slug: "intersolar-europe-2026",
   date: "2026-06-25",
-  dateLabel: "June 25, 2026",
   location: "Munich, Germany",
   title: "Reflections from Intersolar Europe 2026 and The smarter E Europe",
   // Shorter wording for the <title> tag (search results, browser tab); with
