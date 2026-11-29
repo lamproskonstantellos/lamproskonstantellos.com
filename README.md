@@ -148,6 +148,17 @@ Running text is left-aligned, without automatic hyphenation, in About and in
 articles alike. Justified text on the web leaves uneven word gaps and breaks
 words at line ends.
 
+### Writing
+
+Site copy is American English: "program", "modeling", "behavior",
+"optimization", "center". Proper names keep their own spelling (Thessaloniki
+International Exhibition Centre). A title is written one way everywhere:
+"Research Associate and Doctoral Candidate", "3rd Best Paper Award".
+Acronyms are spelled out once per page where they first appear (Technical
+University of Munich (TUM), battery energy storage systems (BESS)).
+`test/consistency.test.js` fails on British spellings and on a second form
+of these titles in `data.js`, `site.config.js` and the articles.
+
 ### Side gutter
 
 One token, `--gutter`, sets the side padding of the header, the page and the
@@ -176,6 +187,12 @@ Rows are split by hairlines, so a list of any length fills its column and
 nothing is left alone in a grid row. Cards remain only where the whole box is
 one control (Contact).
 
+Experience (home page, between About and Publications) is the same kind of
+list in its shortest form: one line per role, the dates in the rail, the role
+and the organization beside them, no descriptions. It comes from
+`PROFILE.experience` in `data.js` (about five roles, from the CV, newest
+first). The full history is linked on LinkedIn from the section header.
+
 ### Interaction states
 
 Nothing on the site moves on hover or press. One recipe per kind of element:
@@ -196,8 +213,8 @@ animate.
 
 Every meta line (publication venue and place, news row category, date and place, the
 article date line, the sources) separates its items with the same 3px dot,
-`.dot-item` / `.pub-meta-item`. Dates are written in British order,
-"13 November 2026", generated from the article's `date` by
+`.dot-item` / `.pub-meta-item`. Dates are written in American order,
+"November 13, 2026", generated from the article's `date` by
 `formatArticleDate` (`article-schema.js`), so articles carry no hand-written
 date label.
 
@@ -210,9 +227,9 @@ the title, one line of intro.
 
 ### Emphasis
 
-One rule everywhere: weight or colour, never a highlighter band. Bold in
+One rule everywhere: weight or color, never a highlighter band. Bold in
 About and in articles is semibold in full ink. The three hero phrases take
-the accent colour.
+the accent color.
 
 ### Navigation
 

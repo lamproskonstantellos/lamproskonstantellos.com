@@ -27,22 +27,22 @@ const PROFILE = {
     // Each phrase is emphasized (accent color + highlight underline) on its
     // own; the joining commas / "and" / final period stay plain ink.
     headlineHighlights: ["renewable energy", "grid flexibility", "battery storage"],
-    sub: "Applied energy system modelling, techno-economic assessment, and industry-driven research for PV, wind, storage, and flexible electricity systems.",
+    sub: "Applied energy system modeling, techno-economic assessment, and industry-driven research for PV, wind, storage, and flexible electricity systems.",
     // Four facts in a row under the hero actions: the current role, the
     // research topic, where the experience comes from, and one recognition.
     // Keep each value to about two lines; update "Now" together with
     // site.config.js worksFor when the role changes.
     facts: [
-      { label: "Now", value: "Research Associate and doctoral candidate, TUM" },
+      { label: "Now", value: "Research Associate and Doctoral Candidate, TUM" },
       { label: "Research", value: "Home energy management systems in sector-coupled buildings" },
       { label: "Previously", value: "Fraunhofer ISE, renewable energy consulting" },
       { label: "Recognition", value: "3rd Best Paper Award, IEEE PESS 2025" },
     ],
   },
   about: [
-    "Electrical & Computer Engineer working at the intersection of renewable energy, grid flexibility, battery storage, and energy markets. The work centres on techno-economic assessment, feasibility studies, and investment-oriented analysis for PV, wind, BESS, and flexible electricity systems.",
-    "Currently a **Research Associate and Doctoral Candidate at TUM**, working on home energy management systems and flexible energy systems. Previous professional experience includes work as a Renewable Energy Consultant, spanning feasibility studies, technical due diligence, techno-economic assessments, energy system modelling, and the development of tools for PV and BESS sizing and operation.",
-    "Research experience includes real-time Hardware-in-the-Loop grid simulation at TUM, BiGRU-based EV charging modelling at **Fraunhofer ISE**, and peer-reviewed work on battery storage, EV charging behaviour, and Vehicle-to-Grid integration, including a **3rd Best Paper Award at IEEE PESS 2025**.",
+    "Electrical & Computer Engineer working at the intersection of renewable energy, grid flexibility, battery storage, and energy markets. The work centers on techno-economic assessment, feasibility studies, and investment-oriented analysis for PV, wind, battery energy storage systems (BESS), and flexible electricity systems.",
+    "Currently a **Research Associate and Doctoral Candidate at the Technical University of Munich (TUM)**, working on home energy management systems and flexible energy systems. Previous professional experience includes work as a Renewable Energy Consultant, spanning feasibility studies, technical due diligence, techno-economic assessments, energy system modeling, and the development of tools for PV and BESS sizing and operation.",
+    "Research experience includes real-time Hardware-in-the-Loop grid simulation at TUM, BiGRU-based EV charging modeling at **Fraunhofer ISE**, and peer-reviewed work on battery storage, EV charging behavior, and Vehicle-to-Grid integration, including a **3rd Best Paper Award at IEEE PESS 2025**.",
   ],
   publications: [
     {
@@ -53,13 +53,13 @@ const PROFILE = {
       venue: "Electric Power Systems Research",
       // Listed under its issue year: vol. 265, pt. A is the April 2027 issue
       // — the year the Cite reference below, the CV, and the indexes
-      // (Scopus, Scholar) carry. It went online on 7 August 2026, which
+      // (Scopus, Scholar) carry. It went online on August 7, 2026, which
       // `publishedOnline` feeds to the JSON-LD datePublished (a future
       // "2027" there would misstate first publication) and the description
       // spells out on the page.
       year: "2027",
       publishedOnline: "2026-08-07",
-      description: "Available online 7 August 2026; vol. 265, pt. A (April 2027 issue).",
+      description: "Available online August 7, 2026, in vol. 265, pt. A (April 2027 issue).",
       title: "Regulation-aware BESS dispatch for PV systems under virtual net-billing in Greece",
       authors: "**Konstantellos, L.**, Vazakas, A., Koumkoudis, K., & Papadopoulos, N.-A.",
       citation: 'L. Konstantellos, A. Vazakas, K. Koumkoudis and N.-A. Papadopoulos, "Regulation-aware BESS dispatch for PV systems under virtual net-billing in Greece," Electric Power Systems Research, vol. 265, pt. A, Art. no. 113914, Apr. 2027, doi: 10.1016/j.epsr.2026.113914.',
@@ -135,6 +135,17 @@ const PROFILE = {
     { id: "scopus",       label: "Scopus",         href: "https://www.scopus.com/authid/detail.uri?authorId=60778137200" },
     { id: "github",       label: "GitHub",         href: "https://github.com/lamproskonstantellos" },
     { id: "email",        label: "Email",          href: `mailto:${window.SITE.email}` },
+  ],
+  // Experience on the home page: a short index of roles, newest first, taken
+  // from the CV. One line each (dates, role, organization), no descriptions:
+  // the full history lives in the CV and on LinkedIn (the section links to
+  // it). Keep it to about five roles.
+  experience: [
+    { when: "Sep 2026 – Present",  role: "Research Associate and Doctoral Candidate", org: "Technical University of Munich" },
+    { when: "May 2025 – Aug 2026", role: "Renewable Energy Consultant",                org: "LDK Consultants, Athens" },
+    { when: "Oct 2024 – Jan 2025", role: "Project Intern, EV Charging Systems Analysis", org: "Fraunhofer ISE, Freiburg" },
+    { when: "Mar 2024 – Feb 2025", role: "Master's Thesis Researcher",                 org: "Technical University of Munich" },
+    { when: "Sep 2022 – Dec 2025", role: "Research Assistant (part-time)",            org: "University of Patras" },
   ],
   // The Contact section shows the cards above in two labelled groups: the
   // direct ways to reach me first, then the research profiles. 3 + 6 cards

@@ -1,6 +1,14 @@
 /* global React, PROFILE, SITE, Picture, HERO_IMG_SIZES, SectionHeader, renderInline */
 
 /* ============================================================
+   EXPERIENCE
+   - A short index of roles on the site grid: dates in the rail,
+     role and organization beside them, one line each.
+   - The full history is one click away on LinkedIn (and in the CV
+     behind the header button), so nothing here repeats it.
+   ============================================================ */
+
+/* ============================================================
    ABOUT
    - Clean text-based section. No leading numbers, no scroll-based
      active highlight, no entrance animation — the content is
@@ -53,4 +61,40 @@ function About() {
   );
 }
 
+function Experience() {
+  const items = PROFILE.experience || [];
+  if (items.length === 0) return null;
+  const linkedin = PROFILE.contact.find((c) => c.id === "linkedin");
+  return (
+    <section className="block" id="experience">
+      <SectionHeader
+        title="Experience"
+        action={linkedin ? (
+          <a
+            className="view-all"
+            href={linkedin.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Full experience on LinkedIn (opens in a new tab)"
+          >
+            LinkedIn
+          </a>
+        ) : null}
+      />
+      <ul className="exp-list">
+        {items.map((e) => (
+          <li className="exp-row" key={`${e.when} ${e.role}`}>
+            <span className="exp-when">{e.when}</span>
+            <span className="exp-what">
+              <span className="exp-role">{e.role}</span>
+              <span className="exp-org">{e.org}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 window.About = About;
+window.Experience = Experience;

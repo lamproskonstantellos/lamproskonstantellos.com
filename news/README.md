@@ -28,7 +28,7 @@ defineArticle({
   excerpt: "One- or two-sentence preview shown in the news row.",
   category: "Conferences",                   // the kind of piece: row label + /news filter
   cover: "news/my-article-slug/cover.jpg",   // optional: row thumbnail + article cover
-  coverAlign: "top",                         // optional: crop the cover + thumbnail from the top instead of centre
+  coverAlign: "top",                         // optional: crop the cover + thumbnail from the top instead of center
   photos: [                                  // optional: article photos — see "Photos" below
     // Inline, right after body paragraph index 1, with a caption; width/height
     // are the image's pixels so its space is reserved before it loads:
@@ -67,7 +67,7 @@ defineArticle({
 | Field | Required | Type | Used for |
 |-------|----------|------|----------|
 | `slug` | ✅ | string | URL `/news/<slug>`; must equal the folder name (lowercase letters, digits and hyphens only) |
-| `date` | ✅ | `YYYY-MM-DD` | Sorting (newest first), sitemap/RSS/feed dates, and the date readers see, written out in British order ("12 May 2026") in the news row and on the article |
+| `date` | ✅ | `YYYY-MM-DD` | Sorting (newest first), sitemap/RSS/feed dates, and the date readers see, written out in American order ("May 12, 2026") in the news row and on the article |
 | `dateUpdated` | optional | `YYYY-MM-DD` | Post-publication edit date (must be ≥ `date`): JSON-LD `dateModified`, `article:modified_time`, sitemap `<lastmod>`, JSON Feed `date_modified` |
 | `title` | ✅ | string | Heading, `<title>`, JSON-LD headline |
 | `seoTitle` | optional | string | Shorter wording for the `<title>` tag only (search results, browser tab). The page heading, `og:title` and JSON-LD keep `title`. Needed whenever `title` + ` - Lampros Konstantellos` runs past 60 characters — `npm test` fails until it fits |
@@ -78,7 +78,7 @@ defineArticle({
 | `location` | optional | string | Shown after the date |
 | `cover` | optional | path | News row thumbnail + article cover (`og:image` for the article) |
 | `coverWidth` / `coverHeight` | optional | number | The cover **source file's** natural pixels (set both) — lets the responsive `srcset` advertise the real width of the full-size variant instead of the 2200px cap, so browsers stop over-fetching. Read them off the file (e.g. `npx sharp-cli metadata` or any image viewer) |
-| `coverAlign` | optional | `"top"` | Crop the cover + row thumbnail from the top instead of the centre |
+| `coverAlign` | optional | `"top"` | Crop the cover + row thumbnail from the top instead of the center |
 | `photos` | optional | (string \| `{ src, align?, after?, caption?, width?, height? }`)[] | Article photos — see [Photos](#photos) below |
 | `video` | optional | path | Self-hosted `<video>` embed (e.g. `news/<slug>/video.mp4`) |
 | `videoWebm` | optional | path | VP9/AV1 WebM fallback `<source>` for browsers without the H.264 decoder |
@@ -98,13 +98,13 @@ Each entry in `photos` is either a bare path string or an object `{ src, align?,
 - **`after`** (number) — render the photo **inline**, right after the `body` paragraph at that (0-based) index, instead of in the end gallery. Inline photos show whole, at their natural aspect ratio (portrait or landscape), capped in size. Anchoring to a bullet paragraph in the middle of a list renders the photo **inside that bullet's list item** — the list stays one list for assistive tech.
 - **`caption`** (string) — a short caption shown beneath an inline photo (also used as its alt text).
 - **Pairs** — two inline photos with the **same `after`**, both with `width`/`height` and the same orientation, render **side by side** as one row, each cropped to the shared ratio (4:3 landscape, 3:4 portrait). One photo, three or more, or mixed orientations stack one under the other as usual.
-- **`align: "top"`** — for a **gallery** photo (one without `after`), crop from the top instead of the centre when the subject sits high in the frame. Gallery photos are shown in a 4:3 grid.
+- **`align: "top"`** — for a **gallery** photo (one without `after`), crop from the top instead of the center when the subject sits high in the frame. Gallery photos are shown in a 4:3 grid.
 - **`width` / `height`** (numbers, set both) — the photo's intrinsic pixel size. Worth adding on **inline** photos: the browser then reserves the figure's space before the image loads, so the article doesn't jump mid-read. (Gallery tiles are fixed 4:3 and don't need it.)
 - A **bare string** is shorthand for `{ src }` — an uncaptioned gallery photo.
 
 Photos without `after` collect into a gallery grid at the end of the article. Both inline and gallery photos open in a full-screen lightbox on click (or Enter/Space when focused).
 
-**Render order** of an article: date and location line → title → cover → body paragraphs (with any inline photos — and the video, if `videoAfter` is set — interleaved) → video (if not placed inline) → end gallery → share row → sources → **More news** (the three articles nearest to it by date). Title, cover and text all span the full container width, the same as the header; a single inline photo is capped at 760px and centred.
+**Render order** of an article: date and location line → title → cover → body paragraphs (with any inline photos — and the video, if `videoAfter` is set — interleaved) → video (if not placed inline) → end gallery → share row → sources → **More news** (the three articles nearest to it by date). Title, cover and text all span the full container width, the same as the header; a single inline photo is capped at 760px and centered.
 
 ### SEO checklist
 
@@ -191,7 +191,7 @@ still works if you ever need it.
 - **`slug` ≠ folder name** — the two must match exactly, or the article is
   rejected at build time (the URLs would otherwise point nowhere).
 - **Date format** — `date` must be `YYYY-MM-DD`. It is the only date field:
-  the site writes it out for readers ("12 May 2026"), so there is no separate
+  the site writes it out for readers ("May 12, 2026"), so there is no separate
   label to keep in step. Articles sort by `date`, so a typo reorders the list.
 - **Paths without the folder prefix** — every `cover`/`photos`/`video` path
   starts with `news/<slug>/…`, not just the filename.

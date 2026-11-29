@@ -17,7 +17,7 @@ defineArticle({
     "grid flexibility",
     "battery storage",
     "curtailment",
-    "data centres",
+    "data centers",
     "energy transition",
   ],
   // The kind of piece: shown on the card and used by the /news filters.
@@ -30,10 +30,10 @@ defineArticle({
   coverHeight: 2432,
   photos: [],
   body: [
-    "On 6–7 April 2026, I attended the **7th Power & Gas Forum** in Athens, organised by **energypress**. The forum focused on the changing structure of the Greek electricity and gas markets, including grid development, system adequacy, flexibility, storage, gas infrastructure, retail market evolution, and the growing impact of large electricity consumers such as data centres.",
+    "On April 6–7, 2026, I attended the **7th Power & Gas Forum** in Athens, organized by **energypress**. The forum focused on the changing structure of the Greek electricity and gas markets, including grid development, system adequacy, flexibility, storage, gas infrastructure, retail market evolution, and the growing impact of large electricity consumers such as data centers.",
     "What stood out to me most is that the Greek energy transition is moving from a capacity-growth discussion to an implementation-quality discussion. The key question is no longer only how much renewable capacity can be added, but whether the system can absorb, dispatch, balance, and value this capacity efficiently.",
     "**Key points I took from the forum:**",
-    "• **Grid capacity is becoming the central constraint.** Renewable deployment, electrification, storage, and new demand from data centres all depend on how quickly transmission and distribution infrastructure can be reinforced, digitalised, and operated with greater visibility.",
+    "• **Grid capacity is becoming the central constraint.** Renewable deployment, electrification, storage, and new demand from data centers all depend on how quickly transmission and distribution infrastructure can be reinforced, digitalized, and operated with greater visibility.",
     "• **Curtailment is becoming structural.** As RES penetration increases, curtailment can no longer be treated as an occasional operational issue. It is becoming a signal that flexibility, storage, forecasting, and market design need to evolve together.",
     "• **Battery storage is shifting from policy topic to operational asset class.** The value of BESS will depend not only on installed capacity, but on dispatch strategy, multi-market participation, forecasting quality, and the ability to manage revenue uncertainty.",
     "• **Data and metering infrastructure are becoming market enablers.** Smart meters, real-time data, and advanced energy management tools are essential for unlocking demand response, dynamic retail products, and more efficient system operation.",
