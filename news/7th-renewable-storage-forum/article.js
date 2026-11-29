@@ -5,7 +5,6 @@
 defineArticle({
   slug: "7th-renewable-storage-forum",
   date: "2025-10-23",
-  dateLabel: "October 23, 2025",
   location: "Athens, Greece",
   title: "Reflections from the 7th Renewable & Storage Forum",
   // Shorter wording for the <title> tag (search results, browser tab); with

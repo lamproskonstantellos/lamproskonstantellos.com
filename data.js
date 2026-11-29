@@ -61,7 +61,7 @@ const PROFILE = {
       publishedOnline: "2026-08-07",
       description: "Available online 7 August 2026; vol. 265, pt. A (April 2027 issue).",
       title: "Regulation-aware BESS dispatch for PV systems under virtual net-billing in Greece",
-      authors: "**Konstantellos, L.**, Vazakas, A., Koumkoudis, K., & Papadopoulos, N.-A. (2027)",
+      authors: "**Konstantellos, L.**, Vazakas, A., Koumkoudis, K., & Papadopoulos, N.-A.",
       citation: 'L. Konstantellos, A. Vazakas, K. Koumkoudis and N.-A. Papadopoulos, "Regulation-aware BESS dispatch for PV systems under virtual net-billing in Greece," Electric Power Systems Research, vol. 265, pt. A, Art. no. 113914, Apr. 2027, doi: 10.1016/j.epsr.2026.113914.',
       links: [
         { label: "ScienceDirect", href: "https://www.sciencedirect.com/science/article/pii/S0378779626012034" },
@@ -73,7 +73,7 @@ const PROFILE = {
       location: "Munich, Germany",
       year: "2025",
       title: "Integration of PV and V2G Technology in an Island Grid: A Real-Time Simulation Study of Kastellorizo",
-      authors: "**Konstantellos, L.**, Mohapatra, A., Kavvathas, T., Konstantopoulos, G., & Hamacher, T. (2025)",
+      authors: "**Konstantellos, L.**, Mohapatra, A., Kavvathas, T., Konstantopoulos, G., & Hamacher, T.",
       award: "3rd Best Paper Award",
       citation: 'L. Konstantellos, A. Mohapatra, T. Kavvathas, G. Konstantopoulos and T. Hamacher, "Integration of PV and V2G Technology in an Island Grid: A Real-Time Simulation Study of Kastellorizo," PESS 2025; IEEE Power and Energy Student Summit, Munich, Germany, 2025, pp. 31-36, doi: 10.30420/566656006.',
       links: [
@@ -87,7 +87,7 @@ const PROFILE = {
       location: "Gothenburg, Sweden",
       year: "2025",
       title: "Financial Impact Analysis of Electric Vehicle Charging Behavior with RNN Model and Validation Against Real-World Data",
-      authors: "**Konstantellos, L.**, Kamacı, Z., Pekmezci, D., & Köpfer, B. (2025)",
+      authors: "**Konstantellos, L.**, Kamacı, Z., Pekmezci, D., & Köpfer, B.",
       citation: 'L. Konstantellos, Z. Kamacı, D. Pekmezci and B. Köpfer, "Financial Impact Analysis of Electric Vehicle Charging Behavior with RNN Model and Validation Against Real-World Data", presented at the 38th International Electric Vehicle Symposium and Exhibition (EVS38), Zenodo, Jun. 2025. doi: 10.5281/zenodo.15882802.',
       links: [
         { label: "Proceedings", href: "https://evs38-program.org/images/Proceedings/D%20Charging%20Infrastructure%20and%20grid%20integration/448_Financial_Impact_Analysis_of_Electric_Vehicle_Charging_Behavior_with_RNN_Model_and_Validation_Against_Real_World_Data.pdf" },
@@ -102,7 +102,7 @@ const PROFILE = {
       location: "Patras, Greece",
       year: "2025",
       title: "Integration of Photovoltaic Power and Vehicle-to-Grid Technology in Electric Power Systems of Non-Interconnected Islands: A Case Study of Kastellorizo",
-      authors: "**Konstantellos, L.** (2025)",
+      authors: "**Konstantellos, L.**",
       // Sole-author IEEE thesis form, matching the visible author line above
       // (supervisors are credited in the thesis itself, not as citation
       // authors) — the previous three-name citation contradicted the card.
@@ -118,7 +118,7 @@ const PROFILE = {
       location: "Munich, Germany",
       year: "2023",
       title: "Novel Optimization Model Applied for Decarbonization Scenarios of Non-Interconnected Mediterranean Islands: A Kastellorizo Case Study",
-      authors: "**Konstantellos, L.** (2023)",
+      authors: "**Konstantellos, L.**",
       citation: 'L. Konstantellos, "Novel Optimization Model Applied for Decarbonization Scenarios of Non-Interconnected Mediterranean Islands: A Kastellorizo Case Study", Technical University of Munich, Munich, Germany, 2023. doi: 10.5281/zenodo.13936256.',
       links: [
         { label: "Zenodo", href: "https://zenodo.org/records/13936256" },

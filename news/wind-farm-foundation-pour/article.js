@@ -5,7 +5,6 @@
 defineArticle({
   slug: "wind-farm-foundation-pour",
   date: "2025-05-22",
-  dateLabel: "May 22, 2025",
   location: "Boeotia, Greece",
   title: "Foundation Pour at the 23.1 MW Wind Farm",
   // Shorter wording for the <title> tag (search results, browser tab); with

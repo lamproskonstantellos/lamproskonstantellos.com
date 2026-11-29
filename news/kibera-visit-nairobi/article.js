@@ -6,7 +6,6 @@ defineArticle({
   slug: "kibera-visit-nairobi",
   date: "2026-11-13",
   dateUpdated: "2026-11-27",
-  dateLabel: "November 13, 2026",
   location: "Nairobi, Kenya",
   title: "Reflections from a Visit to Kibera in Nairobi, Kenya",
   // Shorter wording for the <title> tag (search results, browser tab); with

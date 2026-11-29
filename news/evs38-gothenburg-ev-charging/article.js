@@ -5,7 +5,6 @@
 defineArticle({
   slug: "evs38-gothenburg-ev-charging",
   date: "2025-06-18",
-  dateLabel: "June 18, 2025",
   location: "Gothenburg, Sweden",
   title: "EV Charging Research at EVS38 in Gothenburg",
   // Shorter wording for the <title> tag (search results, browser tab); with

@@ -73,7 +73,7 @@ Two optional fields drive everything: **`type`** and **`kind`**.
 
   // REQUIRED — wrap YOUR name in ** so it renders bold; end with the year
   // in parentheses, matching the existing citation style:
-  authors: "**Konstantellos, L.**, Coauthor, A., & Coauthor, B. (2025)",
+  authors: "**Konstantellos, L.**, Coauthor, A., & Coauthor, B.",
 
   award: "3rd Best Paper Award",     // optional — gold badge (peer-reviewed only)
   description: "Optional one-line summary shown under the authors.",
@@ -100,7 +100,7 @@ Two optional fields drive everything: **`type`** and **`kind`**.
 | `venue` | ✅ | string | First token of the uppercase meta line (conference, journal, or institution) |
 | `year` | ✅ | string (`"2025"`) | Newest-first sorting and the `/publications` year-group label; homepage cards also show it on the meta line |
 | `title` | ✅ | string | The entry heading |
-| `authors` | ✅ | string | Author line; `**…**` renders bold (use it on your own name); keep the `(YYYY)` suffix |
+| `authors` | ✅ | string | Author line; `**…**` renders bold (use it on your own name). No `(YYYY)` at the end: the year is already shown beside the entry (the year column, or the meta line) |
 | `links` | ✅ | `{ label, href }[]` | Quiet text links with the ↗ mark; each opens in a new tab |
 | `location` | optional | string | Second token of the meta line (`City, Country`); omit for journals |
 | `publishedOnline` | optional | string (`"2026-08-07"`) | Online-first day of an article filed under a later issue `year`; becomes the JSON-LD `datePublished` (otherwise the year). Must be a real `YYYY-MM-DD` day, no later than `year`. Mention it in `description` too — it is not rendered on its own |

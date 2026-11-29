@@ -5,7 +5,6 @@
 defineArticle({
   slug: "renewable-energytech-expo-thessaloniki",
   date: "2026-03-28",
-  dateLabel: "March 28, 2026",
   location: "Thessaloniki, Greece",
   title: "Reflections from Renewable EnergyTech in Thessaloniki",
   // Shorter wording for the <title> tag (search results, browser tab); with

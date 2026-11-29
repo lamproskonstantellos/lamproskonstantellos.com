@@ -1,6 +1,7 @@
 /* global React, Icon, Picture, SITE, getRecentNews, getArticle, LIMITS,
    asset, routeToPath, handleAnchorClick, shareLinks, copyTextToClipboard,
-   renderInline, SectionHeader, ViewAllLink, ARTICLE_COVER_SIZES,
+   renderInline, SectionHeader, ViewAllLink, DotItems, formatArticleDate,
+   ARTICLE_COVER_SIZES,
    ARTICLE_FIGURE_SIZES, ARTICLE_PAIR_SIZES, ARTICLE_PORTRAIT_SIZES,
    NEWS_CARD_SIZES, newsCategories */
 
@@ -42,7 +43,7 @@ function NewsCard({ article, navigate, from, headingLevel = "h3" }) {
       <div className="body">
         {article.category && <div className="cat">{article.category}</div>}
         <div className="meta">
-          {article.dateLabel}{article.location ? ` · ${article.location}` : ""}
+          <DotItems items={[formatArticleDate(article.date), article.location]} />
         </div>
         <Title className="news-title">{article.title}</Title>
         <p>{article.excerpt}</p>
@@ -558,7 +559,7 @@ function Article({ slug, from, navigate }) {
     <div className="page article">
       {backLink}
       <div className="article-meta">
-        {article.dateLabel}{article.location ? ` · ${article.location}` : ""}
+        <DotItems items={[formatArticleDate(article.date), article.location]} />
       </div>
       <h1>{article.title}</h1>
       {article.cover && (
@@ -692,13 +693,10 @@ function Article({ slug, from, navigate }) {
       <ArticleShare article={article} />
       {article.sources && article.sources.length > 0 && (
         <div className="article-sources">
-          Sources:{" "}
-          {article.sources.map((s, i) => (
-            <React.Fragment key={i}>
-              {i > 0 && " · "}
-              <a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>
-            </React.Fragment>
-          ))}
+          <span className="sources-label">Sources:</span>
+          <DotItems items={article.sources.map((s) => (
+            <a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>
+          ))} />
         </div>
       )}
       {related.length > 0 && (

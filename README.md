@@ -66,7 +66,7 @@ from the repo.
 ├── icons.jsx              Inline SVG icon set (source)
 ├── site.config.js         Single source of truth for site identity (dual Node/browser)
 ├── routes.js              Route table: parseRoute / routeToPath / isValidSpaRoute / pageTitle (dual)
-├── article-schema.js      Article validation + newest-first comparator (dual)
+├── article-schema.js      Article validation, newest-first comparator, reader date format (dual)
 ├── ui-helpers.js          Share links, scroll-spy, publication filters/grouping, hero joiner, responsive image variants (dual)
 ├── data.js                Profile, hero, about, publications, contact, selectors
 ├── PUBLICATIONS.md        Guide: adding publications (journal / conference / theses & reports)
@@ -145,6 +145,44 @@ the photo lightbox and the print-only link arrow.
 Running text is left-aligned, without automatic hyphenation, in About and in
 articles alike. Justified text on the web leaves uneven word gaps and breaks
 words at line ends.
+
+### Side gutter
+
+One token, `--gutter`, sets the side padding of the header, the page and the
+footer: 28px on desktop, 20px from 820px down, 16px below 340px. The logo,
+the page text and the CV button therefore keep the same distance from the
+screen edge at every width. On phones the nav links close up step by step
+(12px gaps below 430px, 8px below 389px, label-size text below 369px) so the
+header never overflows; `test/e2e.test.js` checks 360, 375 and 390px.
+
+### Interaction states
+
+Nothing on the site moves on hover or press. One recipe per kind of element:
+
+| Element | Hover | Pressed |
+|---------|-------|---------|
+| Outlined control (secondary button, View all, Back, filter, share) | border turns ink | accent tint ground |
+| Filled control (primary button, CV, active filter) | ground one shade darker | ground back to rest |
+| Card that is a link (news, contact) | stronger border and a shadow | smaller shadow |
+| Anything that is not a link (publication entries) | no response | no response |
+
+Keyboard focus shows the same as hover. On touch screens cards stay at rest
+after a tap. Colour changes may fade (220ms), positions and sizes never
+animate.
+
+### Meta lines and dates
+
+Every meta line (publication venue and place, news card date and place, the
+article date line, the sources) separates its items with the same 3px dot,
+`.dot-item` / `.pub-meta-item`. Dates are written in British order,
+"13 November 2026", generated from the article's `date` by
+`formatArticleDate` (`article-schema.js`), so articles carry no hand-written
+date label.
+
+### Headings
+
+Section headings (h2) carry a short accent line underneath. Page titles (h1)
+never do, on any page.
 
 ## Adding content
 

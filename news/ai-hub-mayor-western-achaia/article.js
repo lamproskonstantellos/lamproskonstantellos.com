@@ -5,7 +5,6 @@
 defineArticle({
   slug: "ai-hub-mayor-western-achaia",
   date: "2024-07-25",
-  dateLabel: "July 25, 2024",
   location: "Western Achaia, Greece",
   title: "AI-Hub Meeting with the Mayor of Western Achaia",
   // Shorter wording for the <title> tag (search results, browser tab); with

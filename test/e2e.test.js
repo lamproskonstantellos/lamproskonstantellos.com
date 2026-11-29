@@ -176,3 +176,31 @@ test("the site is fully readable with JavaScript disabled (SSR)", { skip }, asyn
 
   await ctx.close();
 });
+
+// Phones: the header (LK badge, four links, CV button) must fit inside the
+// page gutter. Between 361 and ~405px it used to overflow: at 375px the page
+// scrolled sideways by 16px, at 390px the CV button touched the right edge
+// while the badge sat 16px from the left. The badge, the CV button and the
+// page text must keep the same distance from the edges.
+test("phone header keeps equal gutters and no sideways scroll", { skip }, async (t) => {
+  if (launchFailed(t)) return;
+  for (const width of [360, 375, 390]) {
+    const ctx = await browser.newContext({ viewport: { width, height: 800 }, hasTouch: true, isMobile: true });
+    const page = await ctx.newPage();
+    await page.goto(base + "/", { waitUntil: "load" });
+    const m = await page.evaluate(() => {
+      const vw = document.documentElement.clientWidth;
+      const r = (s) => document.querySelector(s).getBoundingClientRect();
+      return {
+        overflow: document.documentElement.scrollWidth - vw,
+        left: Math.round(r(".brand").left),
+        right: Math.round(vw - r(".nav-cv").right),
+        text: Math.round(r(".hero-text").left),
+      };
+    });
+    assert.equal(m.overflow, 0, `no horizontal scroll at ${width}px`);
+    assert.equal(m.right, m.left, `CV gap equals logo gap at ${width}px`);
+    assert.equal(m.text, m.left, `text gutter equals header gutter at ${width}px`);
+    await ctx.close();
+  }
+});

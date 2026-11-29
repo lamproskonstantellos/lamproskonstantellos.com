@@ -21,7 +21,6 @@ defineArticle({
   // dateUpdated: "2026-06-01",              // optional: set (≥ date) when you materially edit a
   //                                         // PUBLISHED article — feeds dateModified, the sitemap
   //                                         // <lastmod> and the JSON Feed so engines re-crawl it
-  dateLabel: "May 12, 2026",                 // human-readable, shown on the card
   location: "Athens",                        // optional, shown after the date
   title: "Title of the article",
   // seoTitle: "Shorter title",              // optional: wording for the <title> tag only (search
@@ -68,9 +67,8 @@ defineArticle({
 | Field | Required | Type | Used for |
 |-------|----------|------|----------|
 | `slug` | ✅ | string | URL `/news/<slug>`; must equal the folder name (lowercase letters, digits and hyphens only) |
-| `date` | ✅ | `YYYY-MM-DD` | Sorting (newest first), sitemap/RSS/feed dates |
+| `date` | ✅ | `YYYY-MM-DD` | Sorting (newest first), sitemap/RSS/feed dates, and the date readers see, written out in British order ("12 May 2026") on the card and the article |
 | `dateUpdated` | optional | `YYYY-MM-DD` | Post-publication edit date (must be ≥ `date`): JSON-LD `dateModified`, `article:modified_time`, sitemap `<lastmod>`, JSON Feed `date_modified` |
-| `dateLabel` | ✅ | string | Human-readable date on the card/article |
 | `title` | ✅ | string | Heading, `<title>`, JSON-LD headline |
 | `seoTitle` | optional | string | Shorter wording for the `<title>` tag only (search results, browser tab). The page heading, `og:title` and JSON-LD keep `title`. Needed whenever `title` + ` - Lampros Konstantellos` runs past 60 characters — `npm test` fails until it fits |
 | `excerpt` | ✅ | string | Card preview, RSS/feed summary, and the meta description when `seoDescription` is absent |
@@ -157,7 +155,7 @@ and `photos`/`sources`/`keywords`/`topics` are arrays; that every asset path
 (`cover`, `video`, `videoWebm`, `poster`, `captions`, `photos[].src`) points
 inside the article's own `news/<slug>/` folder; that each `sources` entry is
 `{ href, label }` with an `http(s)` URL; that
-`title`/`excerpt`/`seoDescription`/`dateLabel` contain no control characters
+`title`/`excerpt`/`seoDescription` contain no control characters
 (they would break the XML feeds); that `videoWidth`/`videoHeight` (and a
 photo's `width`/`height`) are positive numbers set together; and that
 `videoAfter` and each photo's `after` are integers that point at an existing
@@ -192,8 +190,9 @@ still works if you ever need it.
 
 - **`slug` ≠ folder name** — the two must match exactly, or the article is
   rejected at build time (the URLs would otherwise point nowhere).
-- **Date format** — `date` must be `YYYY-MM-DD`; `dateLabel` is free-form and
-  shown to readers. Articles sort by `date`, so a typo reorders the list.
+- **Date format** — `date` must be `YYYY-MM-DD`. It is the only date field:
+  the site writes it out for readers ("12 May 2026"), so there is no separate
+  label to keep in step. Articles sort by `date`, so a typo reorders the list.
 - **Paths without the folder prefix** — every `cover`/`photos`/`video` path
   starts with `news/<slug>/…`, not just the filename.
 - **Uppercase asset filenames** — asset paths allow lowercase letters, digits,

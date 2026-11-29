@@ -5,7 +5,6 @@
 defineArticle({
   slug: "ieee-pess-2025-best-paper-award",
   date: "2025-10-10",
-  dateLabel: "October 10, 2025",
   location: "Munich, Germany",
   title: "Third Best Paper Award at IEEE PESS 2025",
   // Shorter wording for the <title> tag (search results, browser tab); with
