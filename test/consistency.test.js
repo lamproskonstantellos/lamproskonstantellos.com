@@ -417,6 +417,20 @@ test("site copy is American English and writes each title one way", () => {
   assert.deepEqual(offenders, [], "British spellings or a second form of a title in the site copy");
 });
 
+// ---- Experience --------------------------------------------------------------
+
+test("every experience row has dates, a role and an organization", () => {
+  const w = loadDataWindow();
+  const rows = w.PROFILE.experience;
+  assert.ok(Array.isArray(rows) && rows.length > 0 && rows.length <= 6, "keep Experience to about five roles");
+  for (const r of rows) {
+    for (const k of ["when", "role", "org"]) {
+      assert.ok(typeof r[k] === "string" && r[k].trim(), `experience row needs ${k}: ${JSON.stringify(r)}`);
+    }
+    assert.ok(!/description|summary/.test(Object.keys(r).join()), "Experience rows carry no descriptions");
+  }
+});
+
 // ---- News categories ---------------------------------------------------------
 
 test("every article has a category, from a small set", () => {

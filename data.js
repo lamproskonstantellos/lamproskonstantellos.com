@@ -136,6 +136,17 @@ const PROFILE = {
     { id: "github",       label: "GitHub",         href: "https://github.com/lamproskonstantellos" },
     { id: "email",        label: "Email",          href: `mailto:${window.SITE.email}` },
   ],
+  // Experience on the home page: a short index of roles, newest first, taken
+  // from the CV. One line each (dates, role, organization), no descriptions:
+  // the full history lives in the CV and on LinkedIn (the section links to
+  // it). Keep it to about five roles.
+  experience: [
+    { when: "Sep 2026 – Present",  role: "Research Associate and Doctoral Candidate", org: "Technical University of Munich" },
+    { when: "May 2025 – Aug 2026", role: "Renewable Energy Consultant",                org: "LDK Consultants, Athens" },
+    { when: "Oct 2024 – Jan 2025", role: "Project Intern, EV Charging Systems Analysis", org: "Fraunhofer ISE, Freiburg" },
+    { when: "Mar 2024 – Feb 2025", role: "Master's Thesis Researcher",                 org: "Technical University of Munich" },
+    { when: "Sep 2022 – Dec 2025", role: "Research Assistant (part-time)",            org: "University of Patras" },
+  ],
   // The Contact section shows the cards above in two labelled groups: the
   // direct ways to reach me first, then the research profiles. 3 + 6 cards
   // fill the three-column grid with no gaps. An id missing here still shows,

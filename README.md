@@ -187,6 +187,12 @@ Rows are split by hairlines, so a list of any length fills its column and
 nothing is left alone in a grid row. Cards remain only where the whole box is
 one control (Contact).
 
+Experience (home page, between About and Publications) is the same kind of
+list in its shortest form: one line per role, the dates in the rail, the role
+and the organization beside them, no descriptions. It comes from
+`PROFILE.experience` in `data.js` (about five roles, from the CV, newest
+first). The full history is linked on LinkedIn from the section header.
+
 ### Interaction states
 
 Nothing on the site moves on hover or press. One recipe per kind of element:

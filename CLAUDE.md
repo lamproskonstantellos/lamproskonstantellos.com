@@ -47,8 +47,8 @@ or McKinsey should all take it seriously.
   corners. Pills only for filters and tags. The CV button says "CV".
 - One side gutter (`--gutter`) for header, page and footer. The phone header
   must keep equal left and right gaps with no sideways scroll (e2e test).
-- One grid (`--rail`, `--rail-gap`) for two-column content: About, and the
-  year groups of publications and news.
+- One grid (`--rail`, `--rail-gap`) for two-column content: About,
+  Experience, and the year groups of publications and news.
 - Lists are rows, the same on every page: a publication is a row beside its
   year, an article is a row with a thumbnail. Cards only where the whole box
   is one control (Contact). 16px gap between cards.
@@ -68,9 +68,11 @@ or McKinsey should all take it seriously.
 - Declined: Email and LinkedIn as large contact cards, a role line above the
   headline, the name in Greek shown on the page, the name in photo captions.
 - The section stays "News" (not "Insights").
-- No Experience section for now. A proposal exists ("Selected work": work by
-  project with method, result and a link to the paper or article). Do not add
-  it unless the owner asks.
+- Experience is a compact list on the home page: five roles from the CV, one
+  line each, full history on LinkedIn (`PROFILE.experience`). The "Selected
+  work" design (projects with method and result) was not used, because on the
+  home page it would repeat Publications and News. Do not add descriptions to
+  the rows.
 
 ## Writing
 

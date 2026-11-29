@@ -2,7 +2,7 @@
    parseRoute, routeToPath, pageTitle, pageSocialTitle, pageDescription,
    ROBOTS_INDEX, ROBOTS_NOINDEX, getArticle, handleAnchorClick,
    pickActiveSection, headlineJoiner, copyTextToClipboard, HERO_IMG_SIZES,
-   About, PublicationsPreview, PublicationsListPage,
+   About, Experience, PublicationsPreview, PublicationsListPage,
    NewsPreview, NewsListPage, Article */
 
 const { useState, useEffect, useLayoutEffect, useCallback, useRef } = React;
@@ -455,6 +455,7 @@ function HomePage({ navigate }) {
     <div className="page">
       <Hero navigate={navigate} />
       <About />
+      <Experience />
       <PublicationsPreview navigate={navigate} />
       <NewsPreview navigate={navigate} />
       <Contact />
