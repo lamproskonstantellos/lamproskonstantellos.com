@@ -1,0 +1,13 @@
+{
+  "env": {
+    "GIT_AUTHOR_NAME": "Lampros Konstantellos",
+    "GIT_AUTHOR_EMAIL": "58119782+lamproskonstantellos@users.noreply.github.com",
+    "GIT_COMMITTER_NAME": "Lampros Konstantellos",
+    "GIT_COMMITTER_EMAIL": "58119782+lamproskonstantellos@users.noreply.github.com"
+  },
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  }
+}
