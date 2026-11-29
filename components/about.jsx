@@ -1,9 +1,10 @@
-/* global React, PROFILE, SITE, Picture, HERO_IMG_SIZES, SectionHeader, renderInline */
+/* global React, PROFILE, SITE, Picture, HERO_IMG_SIZES, SectionHeader, renderInline, DotItems */
 
 /* ============================================================
    EXPERIENCE
-   - A short index of roles on the site grid: dates in the rail,
-     role and organization beside them, one line each.
+   - A short index of roles on the site grid, built like the
+     publication rows: dates in the rail, then the meta line
+     (organization and place, with the site's dot) and the role.
    - The full history is one click away on LinkedIn (and in the CV
      behind the header button), so nothing here repeats it.
    ============================================================ */
@@ -86,8 +87,10 @@ function Experience() {
           <li className="exp-row" key={`${e.when} ${e.role}`}>
             <span className="exp-when">{e.when}</span>
             <span className="exp-what">
+              <span className="exp-meta">
+                <DotItems items={[e.org, e.place]} />
+              </span>
               <span className="exp-role">{e.role}</span>
-              <span className="exp-org">{e.org}</span>
             </span>
           </li>
         ))}

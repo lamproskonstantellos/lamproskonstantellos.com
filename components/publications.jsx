@@ -27,7 +27,7 @@ function PubMetaRow({ pub }) {
             nowrap item) so a wrapped meta line never starts with a stray "·"
             at narrow widths. */}
         <span className="pub-meta-item">{pub.venue}</span>
-        {pub.location && <span className="pub-meta-item">{pub.location}</span>}
+        {pub.location && <span className="pub-meta-item place">{pub.location}</span>}
       </div>
       {pub.award && <span className="pub-award">{pub.award}</span>}
       {pub.type && <span className="pub-type">{pub.type}</span>}

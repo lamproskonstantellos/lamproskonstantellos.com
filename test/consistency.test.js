@@ -419,14 +419,20 @@ test("site copy is American English and writes each title one way", () => {
 
 // ---- Experience --------------------------------------------------------------
 
-test("every experience row has dates, a role and an organization", () => {
+test("every experience row has dates, a role, an organization and a place", () => {
   const w = loadDataWindow();
   const rows = w.PROFILE.experience;
   assert.ok(Array.isArray(rows) && rows.length > 0 && rows.length <= 6, "keep Experience to about five roles");
   for (const r of rows) {
-    for (const k of ["when", "role", "org"]) {
+    for (const k of ["when", "role", "org", "place"]) {
       assert.ok(typeof r[k] === "string" && r[k].trim(), `experience row needs ${k}: ${JSON.stringify(r)}`);
     }
+    // Places read "City, Country" everywhere on the site (publications, news).
+    assert.match(r.place, /^[^,]+, [^,]+$/, `experience place should read "City, Country": ${r.place}`);
+    // The organization carries no city: the place has its own field.
+    assert.ok(!r.org.includes(","), `put the city in place, not in org: ${r.org}`);
+    // Roles as on the CV, without employment-type notes.
+    assert.ok(!/\((?:part-time|full-time)\)/i.test(r.role), `no employment type in the role: ${r.role}`);
     assert.ok(!/description|summary/.test(Object.keys(r).join()), "Experience rows carry no descriptions");
   }
 });
